@@ -2,24 +2,50 @@
   if (window.__rm) return;
   window.__rm = true;
 
+  var ACCOUNTS = 'x0e_accounts';
+  var GARAGE = 'ch02ride_garage_1';
+  var SETTINGS = 'ch02ride_v01';
+
   var speeds = [1, 1.5, 2, 3];
   var speedIndex = 0;
+  var god = false;
   var unlocked = false;
   var baseCruise = 46;
   var baseBrake = 18;
 
+  function readAccounts() {
+    try {
+      var raw = localStorage.getItem(ACCOUNTS);
+      var obj = raw ? JSON.parse(raw) : {};
+      if (!obj || typeof obj !== 'object') obj = {};
+      if (!obj.accounts) obj.accounts = {};
+      return obj;
+    } catch (e) {
+      return { accounts: {} };
+    }
+  }
+
+  function writeAccounts(obj) {
+    try { localStorage.setItem(ACCOUNTS, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function currentAccount() {
+    var a = readAccounts();
+    if (!a.current || !a.accounts[a.current]) return null;
+    return a.accounts[a.current];
+  }
+
   var css = document.createElement('style');
   css.textContent = [
-    '#rmBall{position:fixed;left:0;top:50%;transform:translateY(-50%);width:40px;height:58px;',
-    'border-radius:0 28px 28px 0;background:linear-gradient(#ff8aa5,#f65b80);color:#fff;',
-    'border:3px solid #fffdf7;border-left:none;display:flex;align-items:center;justify-content:center;',
-    'font:900 15px/1 "Microsoft YaHei","PingFang SC",sans-serif;z-index:99998;user-select:none;',
-    'box-shadow:2px 0 0 1px #63394a,0 6px 14px rgba(64,43,64,.35);transition:transform .25s,left .25s}',
-    '#rmBall.hide{left:-20px;opacity:1}',
+    '#rmBall{position:fixed;left:0;top:50%;transform:translateY(-50%);width:36px;height:44px;',
+    'border-radius:0 22px 22px 0;background:linear-gradient(#ff9db4,#f65b80);color:#fff;',
+    'border:2px solid #fffdf7;border-left:none;display:flex;align-items:center;justify-content:center;',
+    'font:900 13px/1 "Microsoft YaHei","PingFang SC",sans-serif;z-index:2147483647;user-select:none;',
+    'box-shadow:2px 0 0 1px #63394a,0 4px 10px rgba(64,43,64,.28);opacity:.92}',
     '#rmPanel{position:fixed;left:44px;top:50%;width:236px;padding:16px 14px 12px;border-radius:22px;',
     'background:linear-gradient(#fff9ed,#ffe7e5);color:#402b40;border:4px solid #fffdf7;',
     'box-shadow:0 0 0 2px #63394a,0 7px 0 2px #844051,0 16px 30px rgba(64,43,64,.35);',
-    'font:900 14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;z-index:99999;',
+    'font:900 14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;z-index:2147483647;',
     'transform:translateY(-50%) scale(.86);opacity:0;pointer-events:none;',
     'transition:transform .22s cubic-bezier(.2,1.3,.5,1),opacity .18s;transform-origin:0 50%}',
     '#rmPanel.on{transform:translateY(-50%) scale(1);opacity:1;pointer-events:auto}',
@@ -36,9 +62,89 @@
     'justify-content:center;cursor:pointer;user-select:none;box-shadow:0 3px 0 #e8b9c1;transition:transform .08s}',
     '.rmBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e8b9c1}',
     '.rmBtn.on{background:#f65b80;border-color:#f65b80;color:#fff;box-shadow:0 3px 0 #c93a5f}',
-    '#rmTip{height:16px;font-size:11px;color:#c93a5f;text-align:center;font-weight:900}'
+    '#rmTip{height:16px;font-size:11px;color:#c93a5f;text-align:center;font-weight:900}',
+    '#rmReg{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;',
+    'background:radial-gradient(ellipse at 44% 35%,#fff8f6,#dedce8);',
+    'font:900 14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;color:#402b40}',
+    '#rmReg .box{width:min(320px,86vw);padding:24px 20px;border-radius:24px;text-align:center;',
+    'background:linear-gradient(#fff9ed,#ffe7e5);border:4px solid #fffdf7;',
+    'box-shadow:0 0 0 2px #63394a,0 7px 0 2px #844051,0 16px 30px rgba(64,43,64,.35)}',
+    '#rmReg h3{margin:0 0 6px;font-size:19px;color:#71374c;letter-spacing:2px}',
+    '#rmReg p{margin:0 0 14px;font-size:12px;color:#a06276;font-weight:700}',
+    '#rmReg input{width:100%;height:40px;padding:0 12px;border-radius:14px;border:2px solid #f0c9cd;',
+    'background:#fffdf7;color:#402b40;font:900 14px/1 "Microsoft YaHei",sans-serif;outline:none;text-align:center}',
+    '#rmReg .go{margin-top:12px;height:42px;border-radius:14px;background:#f65b80;color:#fff;',
+    'display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #c93a5f;cursor:pointer}',
+    '#rmReg .go:active{transform:translateY(2px);box-shadow:0 2px 0 #c93a5f}',
+    '#rmReg .tip{height:16px;margin-top:8px;font-size:11px;color:#c93a5f}'
   ].join('');
   document.head.appendChild(css);
+
+  function register() {
+    if (currentAccount()) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'rmReg';
+    wrap.innerHTML = [
+      '<div class="box">',
+      '<h3>小零二骑车</h3>',
+      '<p>输入昵称注册，存档按昵称分开保存</p>',
+      '<input id="rmRegName" maxlength="12" placeholder="你的昵称">',
+      '<div class="go" id="rmRegGo">注册并开始</div>',
+      '<div class="tip" id="rmRegTip"></div>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(wrap);
+
+    var input = wrap.querySelector('#rmRegName');
+    var tip = wrap.querySelector('#rmRegTip');
+    wrap.querySelector('#rmRegGo').addEventListener('click', function () {
+      var name = input.value.trim();
+      if (!name) {
+        tip.textContent = '先写个昵称';
+        return;
+      }
+      var all = readAccounts();
+      if (!all.accounts[name]) {
+        all.accounts[name] = {
+          created: Date.now(),
+          garage: localStorage.getItem(GARAGE) || '',
+          v01: localStorage.getItem(SETTINGS) || ''
+        };
+      } else {
+        var acc = all.accounts[name];
+        if (acc.garage) localStorage.setItem(GARAGE, acc.garage);
+        if (acc.v01) localStorage.setItem(SETTINGS, acc.v01);
+      }
+      all.current = name;
+      writeAccounts(all);
+      location.reload();
+    });
+  }
+
+  function syncFromAccount() {
+    var acc = currentAccount();
+    if (!acc) return;
+    var g = localStorage.getItem(GARAGE);
+    var v = localStorage.getItem(SETTINGS);
+    if (acc.garage && acc.garage !== g) localStorage.setItem(GARAGE, acc.garage);
+    if (acc.v01 && acc.v01 !== v) localStorage.setItem(SETTINGS, acc.v01);
+  }
+
+  function syncToAccount() {
+    var all = readAccounts();
+    if (!all.current || !all.accounts[all.current]) return;
+    var acc = all.accounts[all.current];
+    var g = localStorage.getItem(GARAGE) || '';
+    var v = localStorage.getItem(SETTINGS) || '';
+    if (acc.garage !== g || acc.v01 !== v) {
+      acc.garage = g;
+      acc.v01 = v;
+      writeAccounts(all);
+    }
+  }
+
+  syncFromAccount();
+  register();
 
   var ball = document.createElement('div');
   ball.id = 'rmBall';
@@ -53,7 +159,8 @@
     '<div class="rmRow"><span></span><div class="rmBtn" id="rmAdd1">+1k</div><div class="rmBtn" id="rmAdd2">+1w</div><div class="rmBtn" id="rmAdd3">加</div></div>',
     '<div class="rmRow"><span>速度</span><div class="rmBtn" data-s="0">1x</div><div class="rmBtn" data-s="1">1.5x</div><div class="rmBtn" data-s="2">2x</div><div class="rmBtn" data-s="3">3x</div></div>',
     '<div class="rmRow"><span>其他</span><div class="rmBtn" id="rmGod">无敌</div><div class="rmBtn" id="rmUnlock">全解锁</div></div>',
-    '<div class="rmRow"><span></span><div class="rmBtn" id="rmLife">生命 9</div><div class="rmBtn" id="rmClose">收起</div></div>',
+    '<div class="rmRow"><span></span><div class="rmBtn" id="rmLife">生命9</div><div class="rmBtn" id="rmClose">收起</div></div>',
+    '<div class="rmRow"><span>存档</span><div class="rmBtn" id="rmExport">导出</div><div class="rmBtn" id="rmImport">导入</div></div>',
     '<div id="rmTip"></div>'
   ].join('');
   document.body.appendChild(panel);
@@ -82,6 +189,7 @@
       p.state.revision = (p.state.revision || 0) + 1;
       if (typeof p.flush === 'function') p.flush();
     } catch (e) {}
+    syncToAccount();
   }
 
   function addCoins(n) {
@@ -141,16 +249,13 @@
     for (var i = 0; i < list.length; i++) {
       list[i].classList.toggle('on', Number(list[i].getAttribute('data-s')) === speedIndex);
     }
-    panel.querySelector('#rmGod').classList.toggle('on', god);
+    var gd = panel.querySelector('#rmGod');
+    if (gd) gd.classList.toggle('on', god);
   }
 
-  var god = false;
-
   ball.addEventListener('click', function () {
-    ball.classList.remove('hide');
     panel.classList.toggle('on');
     mark();
-    autoHide();
   });
 
   panel.querySelector('#rmAdd1').addEventListener('click', function () { addCoins(1000); });
@@ -174,7 +279,6 @@
   });
   panel.querySelector('#rmClose').addEventListener('click', function () {
     panel.classList.remove('on');
-    ball.classList.remove('hide');
   });
 
   var btns = panel.querySelectorAll('[data-s]');
@@ -187,19 +291,48 @@
     });
   }
 
-  var hideTimer = null;
-  function autoHide() {
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () {
-      if (!panel.classList.contains('on')) ball.classList.add('hide');
-    }, 4000);
-  }
-  ball.addEventListener('touchstart', autoHide);
-  ball.addEventListener('mouseenter', function () { ball.classList.remove('hide'); });
+  panel.querySelector('#rmExport').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(readAccounts(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'x0e-data.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    say('已导出存档文件');
+  });
 
+  var picker = document.createElement('input');
+  picker.type = 'file';
+  picker.accept = 'application/json';
+  picker.style.display = 'none';
+  document.body.appendChild(picker);
+  picker.addEventListener('change', function () {
+    var f = picker.files && picker.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var data = JSON.parse(String(r.result));
+        if (data && data.accounts) {
+          writeAccounts(data);
+          say('导入成功');
+          setTimeout(function () { location.reload(); }, 600);
+        } else {
+          say('文件格式不对');
+        }
+      } catch (e) {
+        say('文件格式不对');
+      }
+    };
+    r.readAsText(f);
+    picker.value = '';
+  });
+  panel.querySelector('#rmImport').addEventListener('click', function () { picker.click(); });
+
+  window.addEventListener('beforeunload', syncToAccount);
   setInterval(function () {
     applySpeed();
     if (god) keep();
-    mark();
-  }, 200);
+    syncToAccount();
+  }, 500);
 })();
