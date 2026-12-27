@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DOM</title>
+<style>
+:root{
+  --ink:#402b40;
+  --wine:#71374c;
+  --pink:#f65b80;
+  --cream:#fff6e7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  font-weight:900;
+  color:var(--ink);
+  background:radial-gradient(ellipse at 44% 35%,#fff8f6,#dedce8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.card{
+  width:min(420px,92vw);
+  padding:26px 24px;
+  border-radius:26px;
+  background:linear-gradient(#fff9ed,#ffe7e5);
+  border:5px solid #fffdf7;
+  box-shadow:0 0 0 2px #63394a,0 8px 0 3px #844051,0 20px 40px rgba(64,43,64,.3);
+  text-align:center;
+}
+h1{margin:0 0 8px;font-size:26px;color:var(--wine);letter-spacing:2px}
+p{margin:0 0 18px;font-size:13px;color:#a06276;font-weight:700}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.pill{
+  padding:12px 20px;
+  border-radius:16px;
+  background:#f65b80;
+  color:#fff;
+  font-size:14px;
+  box-shadow:0 4px 0 #c93a5f;
+}
+.pill.ghost{background:#fffdf7;color:var(--wine);border:2px solid #f0c9cd;box-shadow:0 4px 0 #e8b9c1}
+code{display:block;margin-top:16px;padding:10px;border-radius:12px;background:#fffdf7;
+  border:2px dashed #f0c9cd;font-size:12px;color:#8b5468;word-break:break-all;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>DOM</h1>
+  <p>右下角点「改」打开菜单（样式与游戏一致）</p>
+  <div class="row">
+    <div class="pill">开始骑行</div>
+    <div class="pill ghost">设置</div>
+  </div>
+  <code>注入方式：assets/public/cheat.js + index.html 末尾加一行 script</code>
+</div>
+<script src="cheat.js"></script>
+</body>
+</html>
