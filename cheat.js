@@ -10,22 +10,28 @@
   var speedIndex = 0;
   var timeScale = 1;
   var dashOn = false;
-  var vTime = (window.performance && performance.now) ? performance.now() : Date.now();
+  var rafHooked = false;
+  var vTime = 0;
   var lastRaw = 0;
-  (function () {
+  function hookRaf() {
+    if (rafHooked) return;
+    rafHooked = true;
     var orig = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = function (cb) {
       return orig(function (t) {
-        if (!lastRaw) lastRaw = t;
+        if (!lastRaw) {
+          lastRaw = t;
+          vTime = t;
+        }
         var d = t - lastRaw;
         lastRaw = t;
-        if (d < 0) d = 0;
-        if (d > 200) d = 200;
+        if (!(d > 0)) d = 16;
+        if (d > 100) d = 100;
         vTime += d * timeScale;
         cb(vTime);
       });
     };
-  })();
+  }
   var god = false;
   var unlocked = false;
   var baseCruise = 46;
@@ -98,8 +104,19 @@
   ].join('');
   document.head.appendChild(css);
 
+  function storageOk() {
+    try {
+      localStorage.setItem('__t', '1');
+      localStorage.removeItem('__t');
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function register() {
     if (currentAccount()) return;
+    if (!storageOk()) return;
     var wrap = document.createElement('div');
     wrap.id = 'rmReg';
     wrap.innerHTML = [
@@ -243,6 +260,7 @@
 
   function applySpeed() {
     timeScale = speeds[speedIndex];
+    if (timeScale !== 1) hookRaf();
   }
 
   function keepDash() {
