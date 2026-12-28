@@ -8,6 +8,24 @@
 
   var speeds = [1, 1.5, 2, 3];
   var speedIndex = 0;
+  var timeScale = 1;
+  var dashOn = false;
+  var vTime = (window.performance && performance.now) ? performance.now() : Date.now();
+  var lastRaw = 0;
+  (function () {
+    var orig = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = function (cb) {
+      return orig(function (t) {
+        if (!lastRaw) lastRaw = t;
+        var d = t - lastRaw;
+        lastRaw = t;
+        if (d < 0) d = 0;
+        if (d > 200) d = 200;
+        vTime += d * timeScale;
+        cb(vTime);
+      });
+    };
+  })();
   var god = false;
   var unlocked = false;
   var baseCruise = 46;
@@ -158,8 +176,9 @@
     '<div class="rmRow"><span>金币</span><input id="rmCoin" type="number" placeholder="数量"></div>',
     '<div class="rmRow"><span></span><div class="rmBtn" id="rmAdd1">+1k</div><div class="rmBtn" id="rmAdd2">+1w</div><div class="rmBtn" id="rmAdd3">加</div></div>',
     '<div class="rmRow"><span>速度</span><div class="rmBtn" data-s="0">1x</div><div class="rmBtn" data-s="1">1.5x</div><div class="rmBtn" data-s="2">2x</div><div class="rmBtn" data-s="3">3x</div></div>',
-    '<div class="rmRow"><span>其他</span><div class="rmBtn" id="rmGod">无敌</div><div class="rmBtn" id="rmUnlock">全解锁</div></div>',
-    '<div class="rmRow"><span></span><div class="rmBtn" id="rmLife">生命9</div><div class="rmBtn" id="rmClose">收起</div></div>',
+    '<div class="rmRow"><span>其他</span><div class="rmBtn" id="rmGod">无敌</div><div class="rmBtn" id="rmDash">冲刺</div></div>',
+    '<div class="rmRow"><span></span><div class="rmBtn" id="rmUnlock">全解锁</div><div class="rmBtn" id="rmLife">生命9</div></div>',
+    '<div class="rmRow"><span></span><div class="rmBtn" id="rmClose">收起</div></div>',
     '<div class="rmRow"><span>存档</span><div class="rmBtn" id="rmExport">导出</div><div class="rmBtn" id="rmImport">导入</div></div>',
     '<div id="rmTip"></div>'
   ].join('');
@@ -223,16 +242,21 @@
   }
 
   function applySpeed() {
-    var m = speeds[speedIndex];
-    try {
-      if (typeof Tune !== 'undefined') {
-        Tune.cruise = baseCruise * m;
-        Tune.brake = baseBrake * m;
-      }
-    } catch (e) {}
-    var s = state();
-    if (s && s.drive) {
-      try { s.drive.base = baseCruise * m; } catch (e) {}
+    timeScale = speeds[speedIndex];
+  }
+
+  function keepDash() {
+    var g = window.game;
+    if (!g || !g.sim) return;
+    var st = g.sim.s;
+    if (!st || !st.drive) return;
+    var D = st.drive;
+    try { D.nitro = 1; } catch (e) {}
+    if (D.phase === 'road') {
+      D._charge = D.cap;
+      if (typeof g.sim.summon === 'function') g.sim.summon();
+    } else if (D.phase === 'flight') {
+      D._phase = Math.max(D._phase || 0, 480);
     }
   }
 
@@ -251,6 +275,8 @@
     }
     var gd = panel.querySelector('#rmGod');
     if (gd) gd.classList.toggle('on', god);
+    var db = panel.querySelector('#rmDash');
+    if (db) db.classList.toggle('on', dashOn);
   }
 
   ball.addEventListener('click', function () {
@@ -269,6 +295,12 @@
     if (s) s.life = 9;
     if (typeof Tune !== 'undefined') Tune.lives = 9;
     say('生命 9');
+  });
+  panel.querySelector('#rmDash').addEventListener('click', function () {
+    dashOn = !dashOn;
+    if (dashOn) keepDash();
+    mark();
+    say(dashOn ? '无限冲刺已开' : '无限冲刺已关');
   });
   panel.querySelector('#rmGod').addEventListener('click', function () {
     god = !god;
@@ -331,8 +363,8 @@
 
   window.addEventListener('beforeunload', syncToAccount);
   setInterval(function () {
-    applySpeed();
+    if (dashOn) keepDash();
     if (god) keep();
     syncToAccount();
-  }, 500);
+  }, 120);
 })();
