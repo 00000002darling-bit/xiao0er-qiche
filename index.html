@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#ffc4cc"><meta name="application-version" content="0.6.0"><title>小零二骑车历险记 · 昼夜奇遇</title>
+<meta name="theme-color" content="#ffc4cc"><meta name="application-version" content="0.6.3"><title>小零二骑车历险记 · 飞行与操作优化版</title>
 <style>*{touch-action:none;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 :root{--ink:#402b40;--wine:#71374c;--pink:#f65b80;--cream:#fff6e7;--safeL:max(2.5vmin,env(safe-area-inset-left));--safeT:max(2.5vmin,env(safe-area-inset-top));--safeB:max(3vmin,env(safe-area-inset-bottom));--safeR:max(2.5vmin,env(safe-area-inset-right))}
 html,body{height:100%;margin:0;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 44% 35%,#fff8f6,#dedce8);overscroll-behavior:none}
@@ -249,7 +249,7 @@ input{width:59%;accent-color:#ee567a}#musicFile{display:none}.fileName,.hint{tex
 #play.swipe #summon:before{display:none}
 #play .roadMoney{position:absolute;top:calc(var(--safeT) + 4.4em);left:var(--safeL);display:flex;align-items:center;gap:.52em;background:linear-gradient(115deg,#4d2944f5,#35253bea);padding:.27em .72em .32em .43em;border:.1em solid #fff1cc;box-shadow:0 .14em .34em #36192952;border-radius:99px;color:white;font-size:clamp(15px,2.31vmin,30px);font-weight:900}
 .roadMoney b{font:italic 900 1.25em/1 Arial;color:#ffe471}
-.roadMoney span:last-child{font-size:.78em;border-left:1px solid #fff6;padding-left:.55em}
+.roadMoney #earned{font-size:.78em;border-left:1px solid #fff6;padding-left:.55em}
 #play:has(#roadMoney:not(.hidden)) #place{display:none}
 #nitroBar{display:flex;padding:.32em .72em;gap:.65em;align-items:center;font-size:.7em;margin-top:.46em;border-radius:2em;color:#adf6ff;font-weight:900}
 #nitroBar b{font:italic 1000 1.02em Arial}
@@ -454,6 +454,68 @@ input{width:59%;accent-color:#ee567a}#musicFile{display:none}.fileName,.hint{tex
    --padBottom:max(calc(var(--safeB) + 3vh),9vh)
  }
 }
+/* 奖励出现在钱包下方，不盖住车辆和召唤键。 */
+@media (pointer:coarse),(hover:none) and (any-pointer:coarse){
+ #play #medal02{
+   top:calc(var(--safeT) + clamp(15px,2.31vmin,30px) * 7.4);
+   left:var(--safeL);
+   max-width:calc(48vw - var(--safeL) - var(--safeR));
+   transform:none;
+   transform-origin:top left;
+   padding:.54em .72em .55em .65em;
+   gap:.62em;
+   font-size:clamp(13px,2.72vmin,26px)
+ }
+ #play #medal02.credited{animation-name:walletCredit}
+ #play #stampMsg{white-space:normal;line-height:1.23;font-size:max(9px,.69em)}
+}
+@keyframes walletCredit{
+ from{opacity:0;transform:translateY(-.5em) scale(.79)}
+ 62%{opacity:1;transform:scale(1.035)}
+ to{opacity:1;transform:none}
+}
+@media (orientation:landscape) and (max-height:490px) and (pointer:coarse){
+ #play #roadMoney{top:calc(var(--safeT) + 15.33vh)}
+ #play #medal02{top:calc(var(--safeT) + 24vh)}
+}
+@media (orientation:portrait) and (pointer:coarse){
+ #play #medal02{
+   font-size:clamp(11.8px,3.63vw,22px)
+ }
+}
+
+/* 任务徽章在标题栏内，只有赛车手头像单独悬在对话框左侧。 */
+#play #duelPanel[data-phase=errand] .riderName{
+ padding-left:.6em;gap:.47em;white-space:nowrap
+}
+@media (orientation:landscape) and (max-height:490px) and (pointer:coarse){
+ #play #duelPanel[data-phase=errand]{
+   top:calc(var(--safeT) + 32.58vh);
+   width:min(21.25em,44vw)
+ }
+ #play #duelPanel[data-phase=errand] #line02{
+   line-height:1.23;white-space:normal;
+   padding:.25em .68em .41em
+ }
+}
+
+@media (orientation:portrait) and (pointer:coarse){
+ #play{--walletTop:calc(var(--safeT) + clamp(12px,3.46vw,26px) * 5.71)}
+ #play #roadMoney{top:var(--walletTop)}
+ #play #medal02{top:calc(var(--walletTop) + clamp(12px,3.23vw,20px) * 3.04)}
+ #play #duelPanel[data-phase=errand]{
+  top:calc(var(--safeT) + max(10.1em,clamp(12px,3.46vw,26px) * 8.32))
+ }
+}
+@media (orientation:landscape) and (min-height:491px) and (pointer:coarse){
+ #play{--walletTop:calc(var(--safeT) + clamp(17px,2.86vmin,38px) * 4.07)}
+ #play #roadMoney{top:var(--walletTop)}
+ #play #medal02{top:calc(var(--walletTop) + clamp(15px,2.31vmin,30px) * 3.03)}
+ #play #duelPanel[data-phase=errand]{
+  top:calc(var(--safeT) + max(10.35em,clamp(17px,2.86vmin,38px) * 8.32))
+ }
+}
+
 
 
 .modeRow{display:flex;align-items:stretch;justify-content:space-between;width:82%;font-size:1.095em;gap:.46em}
@@ -473,12 +535,242 @@ input{width:59%;accent-color:#ee567a}#musicFile{display:none}.fileName,.hint{tex
 #variants:empty{display:none}#variants button{display:flex;align-items:center;justify-content:center;gap:.22em;flex:1;min-width:0;min-height:2.5em;color:#67465c;font-size:max(11px,.81em);border-radius:.69em;background:#fffafa;border:1.5px solid #ecd0cd;box-shadow:0 2px #e3c4c1;font-weight:800}
 #variants button[aria-pressed=true]{color:#a6254c;border-color:#eb6382;background:#ffedf1}
 #variants i{display:block;width:1.05em;height:1.05em;box-shadow:inset 0 0 0 1px #3331;border-radius:50%}
-#contents:has(.endData){overflow:hidden;grid-template-rows:minmax(0,1fr) max-content}
+#contents.resultList{overflow:hidden;grid-template-rows:minmax(0,1fr) max-content}
 .endData{min-height:0;overflow:auto;display:grid;gap:.53em;overscroll-behavior:contain}
 .endBtns{display:flex;justify-content:center;gap:.5em;padding:.25em .26em .18em}
 .endBtns button{flex:1;font-size:.93em}
 @media(max-height:450px){#variants:not(:empty)+.buyRow{margin-top:.25em}.bill:has(#variants:not(:empty)) #itemNote{display:none}#variants button{min-height:2.4em} .cashSub{line-height:1.4}}
 
+
+/* 横屏时让后视镜和血量、时速分别占据独立的水平空间。 */
+@media (orientation:landscape){
+ #play #hud{font-size:min(clamp(14px,3.5vh,35px),1.91vw);gap:.7em}
+ #play #hud .gauge{min-width:10.4em;margin-left:1.02em}
+ #play #hud .heartBox{margin-right:.37em;font-size:.95em}
+ #play #hud .stats{column-gap:.65em;font-size:.95em}
+ #play #hunt{left:47%;font-size:min(2.4vh,1.5vw,23px);top:calc(var(--safeT) + .23em)}
+ #play #hunt.rearOn{width:min(32vh,18vw,334px)}
+ #play #hunt.front{min-width:11.5em}
+ #play.rearAlert #hud #place{display:none}
+ #panel.finishPanel{font-size:min(3.6vh,2.44vw,24px);width:min(91vw,37em);padding:.89em 1.2em .98em;max-height:88%;display:flex;flex-direction:column}
+ .finishPanel h2{margin:0 0 .42em;font-size:1.39em}
+ #panel #contents.resultList{min-height:0;max-height:calc(87vh - 4.8em);padding:.16em .27em .34em;gap:.56em}
+ .finishPanel .endData{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:.38em .64em;align-content:start}
+ .endData>:not(.score){grid-column:1/-1}
+ .endData .cashSub{padding:.13em .25em .29em;font-size:.91em}
+ .endData .cashEnd{padding:.49em 1em}
+ .endData #finishFace{position:absolute;top:.48em;right:1.5em;width:2.82em;margin:0}
+ #panel .endData .score{font-size:.94em;padding:.48em .76em;min-height:2.66em}
+ .endData .score strong{font-size:1.28em;white-space:nowrap}
+ #panel .endBtns{width:96%;justify-self:center;gap:1.2em}
+ #panel .endBtns .action{font-size:1.04em;min-height:min(44px,11.7vh)}
+}
+@media (orientation:landscape) and (max-aspect-ratio:13/10){
+ #play #hunt.rearOn{top:calc(var(--safeT) + 5.5em);width:22vw}
+ #play #hunt.front{top:calc(var(--safeT) + 5.5em)}
+}
+@media (orientation:portrait) and (max-height:750px){
+ .finishPanel #finishFace{width:4.7em}
+ #panel .endData{gap:.38em}
+ #panel .endData .score{padding:.41em .69em}
+}
+@media (orientation:portrait) and (max-width:365px){
+ #play #hunt.rearOn,#play #hunt.front{top:calc(var(--safeT) + max(111px,28.5vw))}
+}
+
+/* 飞行竖屏留出独角正上方的纵深。积分放到暂停键下，钱包、进度跟随下移。
+   使用已有飞行状态，在接应阶段就完成重排，归位后自动回到常规布局。 */
+@media(orientation:portrait){
+ #play #hud[data-state=air] .stats{
+   position:absolute;top:2.77em;left:0;min-width:6.74em;
+   padding:.4em .54em;line-height:1.1;white-space:nowrap
+ }
+ #play #hud[data-state=air] .heartBox{margin-left:0}
+ #play #hud[data-state=air] .gauge{margin-left:auto}
+ #play #hud[data-state=air] ~ #roadMoney{top:calc(var(--safeT) + clamp(12px,3.46vw,26px) * 8.45)}
+}
+ /* 小屏按键模式给方向键整行留出空间。编辑过的布局在进入飞行时按实际位置避让。 */
+@media(orientation:portrait){
+ body.handset #play:not(.swipe) #rush{
+   bottom:calc(var(--padBottom,8.31vh) + var(--padSize,14.35vw) + 2vmin);
+   font-size:clamp(11px,3.45vw,20px)
+ }
+}
+#rush[data-route]::before{
+ content:attr(data-route);position:absolute;bottom:calc(100% + .45em);left:50%;
+ transform:translateX(-50%) skewX(10deg);font-size:.93em;line-height:1.2;letter-spacing:0;
+ border-radius:2em;border:1px solid #fff8d8;background:#443148ec;color:#ffebae;
+ padding:.46em 1em;text-shadow:none
+}
+/* 金币飞向左上角，留出中间天空和角色。与原钱包共用安全边距。 */
+#roadMoney.inFlight{z-index:3}
+#roadMoney #cash{transform-origin:50% 56%}
+#airCount{
+ position:absolute;top:calc(100% + .5em);left:-.03em;width:max-content;min-width:8.95em;pointer-events:none;
+ display:grid;gap:.34em;align-items:center;transform-origin:0 0;white-space:nowrap;
+ padding:.47em .73em .57em;border:.119em solid #fff3bc;border-radius:1em;
+ background:linear-gradient(135deg,#583852f7,#3e304ced 65%,#3a2f49f4);
+ box-shadow:0 .16em .27em #3523374d;font-size:clamp(12px,2.24vmin,24px);color:#fff5d6
+}
+#airCount .airHeadline{display:flex;align-items:baseline;justify-content:space-between;gap:.42em}
+#airCount #airTitle{font:bold .92em/1.12 'Microsoft YaHei','PingFang SC',sans-serif;color:inherit;letter-spacing:.035em}
+#airAmount{font:italic 1000 1.24em/1 Arial;color:#ffdf75}
+#airSteps{display:flex;gap:.19em}
+#airSteps i{display:block;flex:1;height:.37em;border-radius:8em;background:#927487;box-shadow:inset 0 .06em 0 #25132f96}
+#airSteps i.taken{background:linear-gradient(#fff9bf,#ffaf28);box-shadow:0 0 .26em #ffbb3450}
+#airCount.complete{color:#5d2932;border-color:#fff8da;background:linear-gradient(140deg,#fff6ba,#ffcd51 60%,#ffc55b);box-shadow:0 0 .11em .09em #963e24,0 .21em .62em #613a3330}
+#airCount.complete #airAmount{color:#ab382c}
+#airCount.complete #airSteps i.taken{background:#b25132}
+#airBadge{position:absolute;left:0;top:calc(100% + .47em);max-width:min(35vw,15em);font-size:max(10px,.82em);padding:.36em .63em;background:#47293fec;color:#ffe7a5;line-height:1.32;border-radius:.62em;white-space:normal}
+@media(orientation:portrait){
+ #airCount{font-size:clamp(11px,3.14vw,20px);min-width:8.9em}
+}
+@media(orientation:landscape) and (max-height:415px){
+ #airCount{font-size:clamp(10px,2.94vh,12px);min-width:9.15em}
+}
+#contents .sourceSummary{display:flex;gap:.16em;justify-content:space-between;align-items:center;white-space:nowrap;
+ font-size:.76em;letter-spacing:-.015em;padding:.32em .11em .47em;font-weight:700;color:#704357}
+.sourceSummary span{display:inline-flex;align-items:baseline;gap:.22em}
+.sourceSummary b{font:900 1.18em/1 Arial;color:#b04a33}
+@media(orientation:landscape){
+ #contents .sourceSummary{font-size:.86em;justify-content:space-around}
+}
+@media(orientation:portrait) and (max-width:365px){
+ #contents .sourceSummary{font-size:clamp(9px,2.99vw,11px);gap:.08em}
+}
+@media(prefers-reduced-motion:reduce){
+ #airCount,#roadMoney.inFlight #cash,#roadMoney.inFlight .gold02{transform:none!important}
+}
+
+/* 布局编辑器与命中区域共用安全边界。原版没有布局时继续使用 ergonomic.css。 */
+:root{
+  --padEdgeL:calc(var(--safeL) + 6px);--padEdgeR:calc(var(--safeR) + 6px);
+  --padHeader:calc(var(--safeT) + 7.8em);
+  --padEdgeB:calc(var(--safeB) + 8px);
+  --padUi:clamp(10.5px,min(3.55vmin,(100vw - var(--safeL) - var(--safeR)) / 44),19px)
+}
+#padBounds,#controlEditor:before{
+ position:fixed;inset:var(--padHeader) var(--padEdgeR) var(--padEdgeB) var(--padEdgeL);pointer-events:none
+}
+#padBounds{visibility:hidden;font-size:var(--padUi)}
+#contents [data-do=layout]{background:linear-gradient(#fff7eb,#ffe6dd);border-color:#f4a196;color:#a13957;font-size:.96em;min-height:2.65em}
+#contents [data-do=layout] i{color:#e45372;font-size:1.13em}
+body.handset #play.customPads:not(.swipe) #touch{display:block}
+#play.customPads .dirs,#play.customPads .skills{position:static;display:contents}
+#play.customPads .round,#play.customPads #summon{
+  position:absolute!important;inset:var(--keyY) auto auto var(--keyX)!important;
+  width:var(--keyD)!important;height:var(--keyD)!important;font-size:calc(var(--keyD) / 4.57)!important;
+  opacity:var(--keyOpacity);touch-action:none;z-index:7
+}
+#play.customPads #brake{font-size:calc(var(--keyD) / 5.02)!important}
+#play.customPads #summon{font-size:calc(var(--keyD) / 4.61)!important}
+#play.customPads #summon.hidden{opacity:0!important}
+.arrangingPads #shade,.arrangingPads #landing{display:none}
+.arrangingPads #play{transition:none}
+.arrangingPads #screen{pointer-events:none}
+#play.arrange:not(.padPreview)>:not(#touch):not(#summon),#play.arrange.fromLanding>:not(#touch):not(#summon),
+#play.arrange #tips{visibility:hidden!important;pointer-events:none!important}
+#play.arrange #hud button,#play.padPreview button{pointer-events:none}
+#play.arrange #touch,#play.arrange #summon{z-index:26}
+#play.arrange .round,#play.arrange #summon{transition:none;animation:none!important;transform:none!important;cursor:grab}
+#play.arrange .round:active,#play.arrange #summon:active{cursor:grabbing;transform:none!important}
+#play.arrange #touch .chosenPad,#play.arrange #summon.chosenPad{z-index:28}
+#play.arrange:not(.padPreview) .chosenPad{filter:brightness(1.08) drop-shadow(0 .06em .16em #462236a6)}
+#controlEditor[hidden],#padHint[hidden]{display:none!important}
+#controlEditor{
+ position:fixed;inset:0;z-index:29;pointer-events:none;font-size:var(--padUi);font-weight:800;
+ --rim:#562f46;--sheet:#fff6ea;--accent:#ef5179;--ink:#552c43;
+ color:var(--ink);background:linear-gradient(180deg,#38243a45 0,#38243a17 58%,#30183418 90%)
+}
+#controlEditor:before{
+ content:"";outline:1.5px dashed #fffaf485;border-radius:1.18em;
+ background:radial-gradient(circle at 1px 1px,#fffdf380 1px,transparent 1.3px) center/25px 25px;opacity:.68
+}
+#padPanel,#controlEditor button,#padHint{pointer-events:auto}
+#padPanel{
+ position:absolute;top:var(--safeT);left:calc(var(--safeL) + 2px);right:calc(var(--safeR) + 2px);
+ display:grid;grid-template-columns:1fr auto;grid-template-areas:'heading actions' 'fields fields';align-items:center;
+ max-width:56em;margin:auto;padding:.53em .78em .42em;gap:.35em .45em;
+ border-radius:1.4em;background:linear-gradient(180deg,#fff9ef 5%,#ffede8);
+ border:.18em solid #fffdf6;box-shadow:0 0 0 .12em var(--rim),0 .24em 0 .11em #84374c,0 .44em .69em #37163453,inset 0 0 0 .09em #ffd5bf
+}
+.padTitle{display:flex;align-items:center;grid-area:heading;gap:.42em;white-space:nowrap}
+.padTitle i{font-size:1.54em;color:#db4569;transform:rotate(-11deg);margin-left:.14em}
+.padTitle strong{font-size:1.12em;letter-spacing:.03em;font-weight:900}
+.padTitle small{background:#ffe2da;color:#ae435a;font-size:.76em;padding:.26em .58em;border-radius:.58em}
+.padTitle span{display:none;color:#875767;font-size:.84em;font-weight:650;margin-left:auto}
+.padActions{display:flex;grid-area:actions;gap:.46em;align-items:stretch}
+#controlEditor button{
+  border-radius:1.65em;padding:.44em .76em;min-height:2.54em;font-size:.93em;gap:.27em;
+  font-weight:850;white-space:nowrap;color:#804358;border:1.4px solid #dc9d9c;background:#fff8f0;
+  box-shadow:0 .115em 0 #d8918b;letter-spacing:.01em
+}
+#controlEditor #padReset i{font-size:.99em}
+#padView>svg{width:1.32em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.9}
+#controlEditor #padSave,#controlEditor #padEdit{
+ background:linear-gradient(#ffabc0,#fc7195 49%,#eb4d73 52%,#f95c7d);
+ box-shadow:0 0 0 .102em #803049,0 .18em 0 .09em #842b43,0 .28em .5em #59182c33; color:white;
+ border:1.8px solid #fff5ec;text-shadow:0 .08em .09em #ab3252;padding-inline:1.04em
+}
+#controlEditor #padEdit{display:none;position:absolute;top:calc(var(--safeT) + .28em);left:50%;margin-left:-4em;width:8em;height:2.9em}
+.padFields{display:grid;grid-template-columns:auto 1fr 1fr;grid-area:fields;gap:1.2em;align-items:center;min-width:0;line-height:1.2;padding:.16em .38em 0;border-top:1.4px solid #f3d1c9}
+#padKey{font-size:.94em;padding:.38em .9em;color:#a73455;background:#ffd9dd;border-radius:1.2em;white-space:nowrap}
+.padFields label{display:flex;align-items:center;gap:.64em;white-space:nowrap;font-size:.91em;min-width:0}
+.padFields output{font:800 1.04em Arial,sans-serif;min-width:3em;text-align:right;color:#c23d59}
+.padFields input{
+ touch-action:none;padding:0;margin:0;flex:1;min-width:0;cursor:pointer;appearance:none;-webkit-appearance:none;height:2.72em;
+ background:linear-gradient(90deg,#fb688e 0 var(--amount),#ead5d3 var(--amount) 100%) center/100% .42em no-repeat;
+ border:none;border-radius:.44em;font-size:1em
+}
+.padFields input::-webkit-slider-thumb{
+ -webkit-appearance:none;appearance:none;border-radius:100%;width:1.31em;height:1.31em;background:#ff648a;
+ border:.19em solid white;box-shadow:0 0 0 .085em #a7405b,0 .1em .23em #6d233968
+}
+.padFields input::-moz-range-thumb{
+ border-radius:100%;width:1em;height:1em;background:#ff648a;border:.19em solid white;box-shadow:0 0 0 .085em #a7405b
+}
+#padHalo{
+ --glow:#fff597;position:absolute;transform:translate(-50%,-50%);border:.18em solid var(--glow);border-radius:50%;
+ box-shadow:0 0 0 .09em #69303690,0 0 .84em #fff389c7,inset 0 0 .31em #ffde7bde
+}
+#padHalo:before,#padHalo:after{
+ content:"";position:absolute;left:50%;top:50%;width:115%;height:.41em;transform:translate(-50%,-50%);
+ background:radial-gradient(circle closest-side,#fffbe4 95%,transparent) left center/.41em .41em no-repeat,
+ radial-gradient(circle closest-side,#fffbe4 95%,transparent) right center/.41em .41em no-repeat
+}
+#padHalo:after{transform:translate(-50%,-50%) rotate(90deg)}
+#padHint{
+ position:absolute;top:var(--padHeader);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;
+ text-align:center;font-size:.95em;padding:.65em 1.12em;color:white;background:#432d47ed;border-radius:1.12em;pointer-events:none
+}
+#controlEditor.testPads{background:none}
+#controlEditor.testPads:before,#controlEditor.testPads #padPanel,#controlEditor.testPads #padHalo{display:none}
+#controlEditor.testPads #padEdit{display:flex}
+@media (orientation:portrait),(max-aspect-ratio:13/10){
+ :root{--padHeader:calc(var(--safeT) + 13.2em);--padUi:clamp(12px,3.65vw,20px)}
+ #padPanel{max-width:32em;grid-template-columns:1fr;grid-template-areas:'heading' 'fields' 'actions';gap:.41em;padding:.73em .88em .84em}
+ .padTitle span{display:inline}
+ .padFields{grid-template-columns:auto 1fr;gap:0 .9em;padding:.22em 0 .04em}
+ #padKey{grid-row:1/3;border-radius:.75em;text-align:center;letter-spacing:.02em;font-size:1.01em;padding:.65em .73em}
+ .padFields label{min-height:2.56em;gap:.58em}
+ .padFields input{height:2.28em}
+ .padActions{justify-content:space-between;gap:.51em}
+ #controlEditor button{flex:auto;min-height:2.78em;padding:.4em .41em}
+ #controlEditor #padSave{padding-inline:.7em}
+}
+@media (orientation:portrait) and (max-width:365px){
+ .padTitle span{font-size:.77em}
+ #controlEditor #padReset i{display:none}
+}
+@media (orientation:landscape) and (min-aspect-ratio:13/10) and (max-width:700px){
+ .padTitle i{display:none}
+ #padPanel{padding-inline:.62em}
+ #controlEditor button{padding-inline:.66em}
+}
+@media (orientation:landscape) and (min-aspect-ratio:13/10) and (max-height:354px){
+ :root{--padHeader:calc(var(--safeT) + 7.2em)}
+ #padPanel{padding-block:.32em;gap:.25em}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -711,8 +1003,40 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 // logic/garage.js
 
 // 存档分开保存，不覆盖旧版音量、最高分或画质。账本包含余额、解锁和装备。
+// v0.6.3 延用两个原始键。启动只读，首次改动前保存旧字节，单次 setItem 是提交点。
+// 只合并实际改动的字段。未知属性、旧记录和嵌套扩展不经过白名单裁剪。
+function rideRecord(storage,key,validate=()=>true){
+ const obj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+ const backup=key+'.before_063';
+ function load(){
+   const text=storage.getItem(key)??null;
+   const value=text===null?{}:JSON.parse(text);
+   if(!obj(value)||!validate(value))throw Error('存档内容异常');
+   return {text,value}
+ }
+ function write(source,value){
+   const text=JSON.stringify(value),old=source.text;
+   const here=storage.getItem(key)??null;
+   if(here!==text){
+     if(here!==old)throw Error('存档已在别处更新');
+     if(old!==null&&storage.getItem(backup)==null){
+       storage.setItem(backup,old);
+       if(storage.getItem(backup)!==old)throw Error('备份失败')
+     }
+     storage.setItem(key,text)
+   }
+   const result=load();
+   if(result.text!==text)throw Error('存档未能校验');
+   return result
+ }
+ return {load,write,backup}
+}
 (function(root){
- const db='ch02ride_garage_1',cap=999999999;
+ const db='ch02ride_garage_1',cap=Number.MAX_SAFE_INTEGER;
+ const currencies={road:1,race:3,child:3,grandma:3,pig:4,cell:5};
+ const isMap=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ const valid=o=>['total','wallet','wins','picked','airPicked','revision'].every(k=>o[k]===undefined||Number.isSafeInteger(o[k])&&o[k]>=0)
+   &&['owned','on'].every(k=>o[k]===undefined||isMap(o[k]));
  const catalog={
   original:{name:'红色制服',kind:'look',prices:[]},
   suit:{name:'鹤望兰驾驶服',kind:'look',prices:[]},
@@ -728,9 +1052,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  const count=n=>Number.isSafeInteger(n)?Math.min(cap,Math.max(0,n)):0;
  function normalize(o={}){
    if(!o||typeof o!=='object')o={};
-   const a={v:1,total:count(o.total),wallet:Math.min(count(o.wallet),count(o.total)),wins:count(o.wins),picked:count(o.picked),look:'original',owned:{original:1,suit:count(o.total)>=1?1:0},on:{},revision:count(o.revision)};
+   const total=Math.max(count(o.total),count(o.wallet));
+   const a={...o,v:o.v??1,total,wallet:count(o.wallet),wins:count(o.wins),picked:count(o.picked),airPicked:count(o.airPicked),look:'original',
+     owned:{...o.owned,original:1,suit:total>=1||o.owned?.suit?1:0},on:{...o.on},revision:count(o.revision)};
    for(const [key,item] of Object.entries(catalog)){
-     if(item.prices.length)a.owned[key]=Math.min(count(o.owned?.[key]),item.prices.length);
+     if(item.prices.length)a.owned[key]=Math.min(o.owned?.[key]===true?1:count(o.owned?.[key]),item.prices.length);
      if(item.kind==='style')a.on[key]=!!(a.owned[key]&&o.on?.[key])
    }
    if(Object.prototype.hasOwnProperty.call(catalog,o.look)&&catalog[o.look].kind==='look'&&a.owned[o.look])a.look=o.look;
@@ -738,26 +1064,60 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    return a
  }
  function createProfile(storage){
-  let issue='',dirty=false;
-  function read(){
-   try{const val=storage.getItem(db);if(!val)return null;return normalize(JSON.parse(val))}
-   catch{issue='设备暂时无法读取存档';return null}
-  }
-  let state=read()||normalize();
+  const record=rideRecord(storage,db,valid);
+  let state=normalize(),source=null,pending=null,issue='',locked=false;
   function sync(){
-   if(!dirty){const current=read();if(current&&current.revision>=state.revision)state=current}
-   return state
+    if(pending){flush();return state}
+    try{
+      const current=record.load();
+      if(source?.text!=null&&current.text===null)throw Error('旧档不可用');
+      if(!source||source.text!==current.text){source=current;state=normalize(current.value)}
+      issue='';locked=false
+    }catch{
+      locked=true;issue='存档读取异常，已保护原档，暂停写入'
+    }
+    return state
   }
+  sync();
   function flush(){
-   try{storage.setItem(db,JSON.stringify(state));dirty=false;issue='';return true}
-   catch{dirty=true;issue='暂存本局，设备写入失败';return false}
+    if(!pending)return !locked;
+    try{
+      source=record.write(source,pending);pending=null;state=normalize(source.value);
+      issue='';locked=false;return true
+    }catch{
+      issue='尚未保存，请检查存储空间后暂停重试';return false
+    }
   }
-  function commit(next){state=normalize(next);state.revision++;return flush()}
-  function award(reason){
-    if(!['road','race','child','grandma','pig','cell'].includes(reason))return null;
-    sync();const value=({road:1,race:3,child:3,grandma:3,pig:4,cell:5})[reason],first=!state.total;
-    const next={...state,total:state.total+value,wallet:state.wallet+value,wins:state.wins+Number(reason==='race'),picked:state.picked+Number(reason==='road')};
-    const saved=commit(next);return {first,saved,reason,value,balance:state.wallet}
+  function commit(next,reward=false){
+    if(locked||!source)return false;
+    // 未变化的字段原样留存，包括历史扩展的外观和设置。失败时奖励在本局暂存，消费必须成功落盘。
+    const a=normalize(next),data=pending||source.value;
+    const value=source.text===null&&!pending?{...a}:{...data};
+    for(const k of ['total','wallet','wins','picked','airPicked','look','paint','station']){
+      if(a[k]!==state[k])value[k]=a[k]
+    }
+    for(const k of ['owned','on']){
+      for(const name of Object.keys(catalog)){
+        if(a[k][name]!==state[k][name])value[k]={...value[k],[name]:a[k][name]}
+      }
+    }
+    if(!data.owned?.suit&&a.owned.suit&&a.total>state.total&&!state.total)value.owned={...value.owned,suit:1};
+    value.revision=state.revision+1;
+    pending=value;
+    if(flush())return true;
+    if(reward)state=normalize(value);
+    else{pending=null;sync();issue=issue||'此次变更未保存，请重试'}
+    return false
+  }
+  function award(reason,amount){
+    const value=reason==='air'?amount:Object.prototype.hasOwnProperty.call(currencies,reason)?currencies[reason]:0;
+    if(!Number.isSafeInteger(value)||value<=0)return null;
+    sync();
+    if(locked||state.total+value>cap)return null;
+    const first=!state.total&&!state.owned.suit;
+    const next={...state,total:state.total+value,wallet:state.wallet+value,wins:state.wins+Number(reason==='race'),
+      picked:state.picked+Number(reason==='road'),airPicked:state.airPicked+Number(reason==='air')};
+    const saved=commit(next,true);return {first,saved,reason,value,balance:state.wallet}
   }
   function getItem(key,a=state){
     if(!Object.prototype.hasOwnProperty.call(catalog,key))return;
@@ -766,7 +1126,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
   function use(key,expectedPrice,variant){
     const next=normalize(sync()),i=getItem(key,next);
-    if(!i||i.locked)return false;
+    if(locked||pending||!i||i.locked)return false;
     if(i.price!==undefined){
       if(expectedPrice!==i.price||next.wallet<i.price)return false;
       next.wallet-=i.price;next.owned[key]++
@@ -774,14 +1134,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if(i.wear)next.look=key;
     if(i.switchable)next.on[key]=!i.active;
     if(variant&&['color','sound'].includes(key)){next[key==='color'?'paint':'station']=variant;next.on[key]=true}
-    commit(next);return true
+    return commit(next)
   }
   function loadout(a=state){
-    return {look:a.look,paint:a.paint,station:a.station,engine:a.owned.engine,chassis:a.owned.chassis,tank:a.owned.tank,...a.on}
+    return {look:a.look,paint:a.paint,station:a.station,engine:a.owned.engine,chassis:a.owned.chassis,tank:a.owned.tank,neon:a.on.neon,sound:a.on.sound,color:a.on.color}
   }
-  return {get state(){return state},get issue(){return issue},get dirty(){return dirty},sync,flush,award,use,getItem,loadout,catalog}
+  return {get state(){return state},get issue(){return issue},get dirty(){return !!pending},get blocked(){return locked},sync,flush,award,use,getItem,loadout,catalog}
  }
- if(typeof module==='object'&&module.exports)module.exports={createProfile,catalog,db,normalize};
+ if(typeof module==='object'&&module.exports)module.exports={createProfile,catalog,db,normalize,rideRecord};
  else{
    let store;try{store=window.localStorage}catch{}
    root.rideProfile=createProfile(store)
@@ -1764,6 +2124,152 @@ function roadCoin(){
 
 ;
 
+// src/aircoins.js
+
+// 鹤望兰 • 伴飞星币。长度用道路米，时间用模拟秒。和地面金币共用模型、账户、首次奖励。
+const AirCoinConfig=Object.freeze({
+ type:'coin',model:()=>roadCoin().root,count:5,value:1,effect:'stars',sound:'airCoin',
+ spawnPhase:'flight',firstAt:1.32,spacing:3.4,closing:2.6,returnMargin:1.16,
+ route:'straight',edge:.39,
+ // 前方收币截面位于两手中间的收集高度。单位为世界米，吸附半径沿用原值。
+ socket:.78,nose:2.76,magnet:.94,radius:1.52,vertical:.38,pass:.22,shrink:.09
+});
+
+// 只读取与原机甲相同的飞行高度，不写入机甲或摄像机。
+function riderFlightHeight(s){
+ return Tune.flightFloor+s.alt+s.drive.wind*.68+.078*sin(s.t*4.23)
+}
+function airPickupHeight(s){return road(s.d).y+riderFlightHeight(s)+AirCoinConfig.socket}
+// 8 秒内飞越的距离比相机的可视纵深大得多。让星币顺着道路一起向前飞，
+// 追近速度由实际前进量和间距限制。这样五枚能同时在近景，停表时也不会自己飞进账户。
+function airGap(t){
+ // 远端的间距稍大，避免同一高度的五枚星币在正常跟拍视角重叠。
+ return t+.045*max(0,t-1)**2
+}
+function beginAirRow(s){
+ const c=AirCoinConfig;
+ if(!s.cityRun||s.mode!=='ride'||s.phase!==c.spawnPhase||s.airRow)return;
+ const available=s.drive.phaseLeft-c.returnMargin;
+ if(available<=0||c.count<1)return;
+ // 锁定接应完成时的航道。正常向前即可收齐，主动变道仍能错过。
+ const route=c.route,x0=s.x,height=airPickupHeight(s);
+ const batch=s.session+'-'+s.flights,coins=[];
+ const relative=min(c.closing,s.drive.kmh/3.6*.62);
+ const first=min(c.firstAt,available/c.count);
+ const step=min(c.spacing,max(0,available-first)*relative/max(1,c.count-1));
+ for(let i=0;i<c.count;i++){
+   coins.push({id:batch+'-'+i,index:i,x:x0,y:height,
+    remaining:first*relative+i*step,d:s.d+c.nose+airGap(first*relative+i*step),status:'free',at:0})
+ }
+ s.airRow={batch,route,coins,height,taken:0,count:coins.length,closing:relative,started:s.t}
+}
+
+// 取相对运动线段在纵向带内的部分，再检测横向相交。高速跳过整个吸附区也只命中一次。
+function sweptAir(x0,x1,z0,z1,front,back,radius,y0=0,y1=0){
+ const dz=z0-z1;
+ if(z0< -back||z1>front)return false;
+ const lo=dz>0?clamp((z0-front)/dz):0,hi=dz>0?clamp((z0+back)/dz):1;
+ const a=mix(x0,x1,lo),b=mix(x0,x1,hi);
+ const ya=mix(y0,y1,lo),yb=mix(y0,y1,hi);
+ // 吸附窗口内检测横向和高度的同一时刻，避免先后穿过两个轴时误收。
+ const dy=yb-ya,tol=AirCoinConfig.vertical;
+ if(abs(dy)<1e-8)return abs(ya)<=tol&&min(a,b)<=radius&&max(a,b)>=-radius;
+ const t0=(-tol-ya)/dy,t1=(tol-ya)/dy,p=max(0,min(t0,t1)),q=min(1,max(t0,t1));
+ if(p>q)return false;
+ const x=mix(a,b,p),y=mix(a,b,q);
+ return min(x,y)<=radius&&max(x,y)>=-radius
+}
+function advanceAirRow(s,oldX,oldD,dt,bank){
+ const row=s.airRow,c=AirCoinConfig;
+ if(!row||s.phase!==c.spawnPhase||s.mode!=='ride'||!s.cityRun)return;
+ const travel=s.d-oldD,closing=min(travel*.62,dt*row.closing);
+ if(closing<=0)return;
+ const oldHeight=row.height;
+ row.height=airPickupHeight(s);
+ for(const item of row.coins){
+   if(item.status!=='free'&&item.status!=='attract')continue;
+   const was=item.d-oldD-c.nose,previousY=item.y;
+   // 整排随航道同步起伏，前后没有高差。主动升高不改变队列相对于机体的高度。
+   item.y+=row.height-oldHeight;
+   item.remaining-=closing;
+   item.d=s.d+c.nose+airGap(item.remaining);
+   const gap=item.d-s.d-c.nose;
+   if(item.status==='free'&&sweptAir(item.x-oldX,item.x-s.x,was,gap,c.magnet,c.pass,c.radius,previousY-oldHeight,item.y-row.height)){
+     item.status='attract';item.at=s.t
+   }
+   if(item.status==='attract'&&gap<=0)bank('air',item);
+   else if(gap< -c.pass){item.status='miss';item.at=s.t}
+ }
+}
+
+// 预热一次。复制变换节点即可，不为每批次创建几何/材质，也不加入地面障碍与投影列表。
+function makeAirTrail(scene,skyRide){
+ const c=AirCoinConfig,root=group(scene,'Air star trail'),items=[],tip=V();
+ const model=c.model(),batches=[],mx=new T.Matrix4();
+ // 金属表面沿用原版三渲二，避免夜色把奖励压暗。面心和星纹保留暖色。
+ const finish=toon('paint').clone();
+ finish.uniforms={...toon('paint').uniforms,dayTones:{value:V()},shadeOn:{value:0}};
+ const sparkle=patch(model,[[0,.21,0],[.04,.04,0],[.16,0,0],[.04,-.04,0],[0,-.21,0],[-.04,-.04,0],[-.16,0,0],[-.04,.04,0]],'#fffcdf','neon');
+ sparkle.name='Gleam';model.updateMatrixWorld(true);
+ model.traverse(node=>{
+   if(!node.isMesh)return;
+   if(node.material.name==='paint')node.material=finish;
+   else if(node.material.name==='unlit')node.material=toon('neon');
+   // 与路面物件共用实例化着色器，每种材质一次绘制五枚，不按枚数增加绘制调用。
+   const mesh=new T.InstancedMesh(node.geometry,node.material,c.count);
+   mesh.count=0;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+   root.add(mesh);batches.push({mesh,spark:node===sparkle,local:node.matrixWorld.clone()})
+ });
+ for(let i=0;i<c.count;i++)items.push(group(root,'Token '+i));
+ function clear(){
+   root.visible=false;
+   for(const b of batches)b.mesh.count=0;
+   for(const mesh of items)mesh.visible=false
+ }
+ clear();
+ function pickupPoint(out){return out.copy(tip)}
+ function frame(s,cam){
+   const row=s.airRow;
+   if(!row||s.phase!==c.spawnPhase||s.mode==='end'){if(root.visible)clear();return}
+   root.visible=true;
+   for(const b of batches)b.mesh.count=0;
+   // 在前方航道上按真实道路里程排布，每一枚都与收集点同高。保留机身的自然深度遮挡。
+   roadPoint(s.d+c.nose,s.x,0,tip);tip.y=row.height;
+   for(let i=0;i<items.length;i++){
+     const node=items[i],item=row.coins[i];
+     node.visible=item.status==='free'||item.status==='attract';
+     if(!node.visible)continue;
+     const gap=max(0,item.d-s.d-c.nose),spin=s.t*3.7+i*.84;
+     const pull=item.status==='attract'?smooth(1-gap/c.magnet):0;
+     const fall=item.status==='attract'?smooth(1-gap/(c.shrink*row.closing)):0;
+     roadPoint(item.d,item.x,0,node.position);
+     node.position.y=item.y;
+     node.position.lerp(tip,pull);
+     // 相同真实尺寸，远小近大完全由透视相机形成。
+     node.scale.setScalar((.78-.12*pull)*(1-fall)*smooth((s.t-row.started)/.18));
+     const spark=sparkle;
+     spark.scale.setScalar(smooth((sin(spin*1.7)-.36)/.64));
+     spark.position.set(i%2?.43:-.43,.42,.18);
+     node.lookAt(cam.position);
+     node.rotateY(.22*sin(spin));node.rotateZ(.1*sin(spin*.8));
+     if(node.scale.x<.001)continue;
+     node.updateMatrix();spark.updateMatrix();
+     for(const b of batches){
+       if(b.spark&&spark.scale.x<.001)continue;
+       b.mesh.setMatrixAt(b.mesh.count++,mx.multiplyMatrices(node.matrix,b.spark?spark.matrix:b.local))
+     }
+   }
+   for(const b of batches){
+     b.mesh.visible=b.mesh.count>0;
+     if(b.mesh.visible)b.mesh.instanceMatrix.needsUpdate=true
+   }
+ }
+ return {root,items,frame,clear,pickupPoint}
+}
+
+
+;
+
 // src/world.js
 
 // 世界里前进方向为 -Z。道路、轮胎、路肩、交通都共用这条曲线的局部坐标。
@@ -2587,7 +3093,12 @@ function nightThreats({s,view,hit,events,obs=[]}){
    if(forkReserved(s,d)||typeof questReserved==='function'&&questReserved(s,d))return true;
    const k=Math.floor(d/TILE),at=mod(d,TILE),farm=zoneAt(k)==='farm';
    if(farm&&min(abs(at-3),abs(at-12.4))<2.1)return true;
-   if(!farm&&(min(abs(at-1.35),abs(at-24))<2.46||isJunction(k)&&min(abs(at-3.86),abs(at-20.28))<2.6))return true;
+   if(!farm){
+     const j=routeIndex(k),cross=isJunction(k);
+     if(min(abs(at-1.35),abs(at-24))<2.46)return true;
+     if(cross?min(abs(at-3.86),abs(at-20.28))<2.6:min(abs(at-4.096),abs(at-20.632))<2.24)return true;
+     if(!cross&&side>0&&j%3===0&&abs(at-14.416)<3.4)return true;
+   }
    return obs.some(o=>!o.hit&&o.x*side>2.1&&abs(o.d-d)<(o.l||1.55)+3.35)
  }
  function add(d,side){
@@ -2639,7 +3150,14 @@ function makeNightStage(view){
  const raw=(view.hunter?.monster||crossingBeast()).root.clone();
  raw.position.set(0,0,0);raw.rotation.set(0,0,0);raw.scale.setScalar(1);
  const omitted=[];
- raw.traverse(o=>{if(o.isMesh&&(o.material.transparent||o.material.name==='ink'))omitted.push(o)});
+ // 路肩叫龙使用独立站姿，不将正在追击、扑击的后视镜角色冻结在空中。
+ raw.traverse(o=>{
+   if(o.isMesh&&(o.material.transparent||o.material.name==='ink'))omitted.push(o);
+   if(o.name==='Spine'){o.position.set(0,0,0);o.rotation.set(0,0,0)}
+   if(o.name==='ShortLeg'){o.position.y=.687;o.position.z=0;o.rotation.set(0,0,0)}
+   if(o.name==='LongArm')o.rotation.set(0,0,Math.sign(o.position.x)*.028);
+   if(o.name==='Palm'||o.name==='Knuckle')o.rotation.set(0,0,0)
+ });
  for(const o of omitted)o.removeFromParent();
  pack(raw);
  const root=group(view.scene,'夜巡 · 路肩叫龙'),batches=[];
@@ -2678,6 +3196,7 @@ function makeNightStage(view){
  }
  return {hide,draw,root}
 }
+
 
 
 
@@ -3844,7 +4363,8 @@ function streetDuel({s,obs,make,remove,events,react,reward,hit,seed,bank,view}){
  function pilot(a,dt){
    const b=a.rider;
    a.elapsed+=dt;a.brake=max(0,a.brake-dt);a.boost=max(0,a.boost-dt);
-   const pace=(120+94*s.drive.speedGain+min(6,s.drive.engine*2))/3.6;
+   // 只跟随赛道等级升速。保留至少一半的引擎改造收益和完整氮气优势。
+   const pace=(s.drive.sprint-2*s.drive.engine)/3.6;
    if(a.elapsed>a.boostAt){
      a.boost=1.1+rng2()*1.07;a.boostAt=a.elapsed+3.36+rng2()*2.6
    }
@@ -4079,7 +4599,7 @@ function touchSteering(sim,pressing){
  const isTouch=()=>mobileInput()&&saveData.touchMode!=='buttons';
  let left=null,right=null,special=null;
  function configure(){
-   const enabled=isTouch();
+   const enabled=isTouch()&&!get('play').classList.contains('arrange');
    get('play').classList.toggle('swipe',enabled);touch.setAttribute('aria-hidden',String(enabled));
    summon.setAttribute('aria-label','召唤鹤望兰');
    get('summonName').textContent='召唤';
@@ -4265,16 +4785,18 @@ function honeySteak(){
 // 相对赛道起点预留超车走廊。先告诉玩家占用的车道，整队只会沿这两条轨迹前进。
 function overtakeEvent({s,obs,make,remove,events,react,reward,hit,seed,duel}){
  const city=s.cityRun, length=city?1240:TILE*Tune.tilesInLoop;
- const schedule=city?[[885,123,1]]:[[308,99,0],[651,127,1]];
+ const schedule=city?[[885,123,1]]:[[674,126,1]];
+ const inFarm=d=>city?s.region==='farm':zoneAt(Math.floor(d/TILE))==='farm';
  let last='',cancelled=-1;
  function blocked(point,span){
-   if(s.missionBusy||s.errand||s.duel||s.fork||s.region==='farm')return true;
+   if(s.missionBusy||s.errand||s.duel||s.fork||inFarm(point))return true;
    const fork=s.nextFork;
    return Number.isFinite(fork)&&point-45<=fork+108&&point+span+58>=fork-95
  }
  const slot=(d,offset=0)=>{
    const n=d-s.start,round=Math.floor((n+30)/length);
    for(let [start,span,pack] of schedule){
+     if(!city&&round%2===0)pack=0;
      const point=s.start+round*length+start;
      if(d>=point-22-offset&&d<=point+span&&!blocked(point,span))return {id:round+'/'+pack,point,span,pack}
    }
@@ -4321,7 +4843,7 @@ function overtakeEvent({s,obs,make,remove,events,react,reward,hit,seed,duel}){
  }
  function tick(dt){
    if(s.phase!=='road'||s.mode!=='ride')return;
-   if(s.race&&(s.missionBusy||s.errand||s.duel||s.fork||s.region==='farm')){cancelled=s.race.id;clear();return}
+   if(s.race&&(s.missionBusy||s.errand||s.duel||s.fork||inFarm(s.d))){cancelled=s.race.id;clear();return}
    const z=slot(s.d);
    if(z&&s.d>=z.point&&z.id!==last&&!s.race){
      if(s.d-z.point>10||s.drive.invulnerable||s.d<s.noSpawn||s.missionBusy||s.duel||duel.close()||s.beast||s.chase||s.hunt||s.stun){
@@ -4815,11 +5337,11 @@ const errandScenes=new WeakMap();
 function makeQuestActors(view){
  if(!view?.scene||!view.moto?.spring||typeof makeErrandArt!=='function')return {render(){},clear(){}};
  if(errandScenes.has(view))return errandScenes.get(view);
- const world=group(view.scene,'Errands'),spring=view.moto.spring,anchor=group(spring,'Pillion',0,.958,-1.411);
+ const world=group(view.scene,'Errands'),spring=view.moto.spring,anchor=group(spring,'Pillion',0,.958,-1.463);
  const pool=new Map(),active=[],frame=new T.Object3D(),target=new T.Object3D();
  const shift=V(),seat=group(anchor,'Fold out',0,0,.327);
  let job=null,phase='',hadPassenger=false,finishX=0,finishD=0,pigX=0,pigD=0;
- let lastTime=0,lastPigX=0,pigAngle=0,coast=0,lastD=0,boardingSide=1;
+ let lastTime=0,lastPigX=0,pigAngle=0,coast=0,lastD=0,boardingSide=1,pickupGap=0;
  const sides=[-1,1];
  // 夹具和扶手以车尾原有座垫为支点，避开下方的音响和改装排气管。
  softBox(seat,0,-.102,-.296,.361,.066,.661,.031,'#8b4e54','silk',false,16);
@@ -4906,29 +5428,31 @@ function makeQuestActors(view){
        who.root.position.set(0,0,0);who.root.rotation.set(0,0,0);who.root.scale.setScalar(1);
        who.pose(s.t,'riding');return
     }
-    const who=getArt(q.kind),step=clamp(t/.52),u=smooth(step),lift=sin(PI*step),roadD=q.startD;
+    const who=getArt(q.kind),step=clamp(t/.52),u=smooth(step),lift=sin(PI*step);
     saddle(s);
-    place(who,roadD+(s.d-roadD)*u,q.startX,-side*.28,.023,1.16-.16*u);
+    const forward=pickupGap-.47*smooth(t/.165),nearX=mix(q.startX,s.x,smooth(step*2.34));
+    place(who,s.d+forward,nearX,-Math.sign(q.startX)*.28,.023,1.16-.16*u);
     who.root.position.lerp(frame.position,u);
     who.root.position.y+=lift*(q.kind==='grandma'?.274:.426);
     // 绕过前轮，顺着侧边坐上后座。
     const a=road(s.d);
-    who.root.position.x+=side*.807*lift*a.co;who.root.position.z+=side*.807*lift*a.si;
+    who.root.position.x+=side*.928*lift*a.co;who.root.position.z+=side*.928*lift*a.si;
     who.root.quaternion.slerp(frame.quaternion,u);
     sit(who,s.t,'wait',smooth((step-.11)/.824))
  }
  function arrive(s,q,ok){
-    const nana=q.kind==='grandma',side=(nana?q.x:finishX||q.startX)<0?-1:1,t=q.time;
+    const nana=q.kind==='grandma',side=abs(finishX)>1.08?-Math.sign(finishX):Math.sign(finishX||q.startX)||1,t=q.time;
     const step=clamp(t/(nana&&ok?.98:.59)),u=smooth(step),swing=sin(PI*step);
-    const door=nana&&ok,riderX=finishX,exitX=door?q.x:clamp(riderX+side*(ok?2.71:1.92),-4.52,4.52);
-    const gateD=door?q.d-3.5:finishD+coast;
+    const door=nana&&ok,viewLimit=clamp((view.camera?.aspect||1)*3.125,1.27,2.81);
+    const exitX=door?q.x:clamp(finishX+side*1.98,finishX*.7-viewLimit,finishX*.7+viewLimit);
+    const gateD=door?q.d-3.5:finishD+coast+u*.571;
     if(!door&&gateD<s.d-5.7)return;
     saddle(s);
     const who=getArt(q.kind),board=door?smooth((t-.707)/.88):0;
     placeOnRoad(target,gateD+board*1.484,exitX,.026+board*.63,door?PI:side*-.49);
     const p=who.root;
     p.position.lerpVectors(frame.position,target.position,u);p.position.y+=swing*(door?.191:.354);
-    const arc=side*(door?1.022:.41)*swing,rd=road(s.d);
+    const arc=side*(door?1.149:.223)*swing,rd=road(s.d);
     p.position.x+=arc*rd.co;p.position.z+=arc*rd.si;
     p.quaternion.copy(frame.quaternion).slerp(target.quaternion,u);
     p.scale.setScalar((1+.137*u)*(door?1-smooth((board-.786)/.214):1));
@@ -4947,7 +5471,8 @@ function makeQuestActors(view){
     if(phase!==q.phase){
        phase=q.phase;
        if(phase==='ride'){
-         hadPassenger=true;boardingSide=Math.sign(q.startX-s.x)||Math.sign(q.startX)||1
+         hadPassenger=true;pickupGap=clamp(q.startD-s.d,-1.38,2.8);
+         boardingSide=abs(s.x)>2.91?-Math.sign(s.x):Math.sign(q.startX)||1
        }
        if(done){
          finishX=s.x;finishD=s.d;pigX=q.x;pigD=q.d;lastD=s.d;coast=0;
@@ -4956,7 +5481,7 @@ function makeQuestActors(view){
     }
     if(done){
        // 落地后沿路滑行一小段再减速，绝不随镜头倒退。
-       coast+=max(0,s.d-lastD)*(1-smooth((q.time-.31)/.59));lastD=s.d
+       coast+=max(0,s.d-lastD)*(1-smooth((q.time-.481)/.496));lastD=s.d
     }
     if(passenger){
        const collecting=q.phase==='wait',remain=(q.startD-s.d)/max(9,s.speed||12);
@@ -4972,7 +5497,12 @@ function makeQuestActors(view){
        if(nana&&dist<142&&dist> -3.28){
           const car=getArt('ambulance');
           place(car,q.d,q.x,PI);
-          car.pose(t,ok?'thanks':'wait')
+          car.pose(t,ok?'thanks':'wait');
+          if(ok){
+             // 以任务时钟驱动车门。乘客进入后再合拢，跳帧时也与接人动作对齐。
+             const wide=1.43*smooth(q.time/.436)*(1-smooth((q.time-1.545)/.391));
+             for(const piece of car.root.children)if(piece.name==='Door')piece.rotation.y=-Math.sign(piece.position.x)*wide
+          }
        }else if(child)location(s,'school',q.d,0);
        if(!done)approach(s,q);else arrive(s,q,ok);
        return
@@ -5012,7 +5542,8 @@ function makeQuestActors(view){
 // 补给和委托共用一次性结算，地点用绝对道路米数。发动鹤望兰前可主动放弃路边委托。
 const questPay={child:3,grandma:3,pig:4,cell:5};
 function questReserved(s,d){
- const q=s.errand;if(!q||q.phase==='fail'||q.phase==='finish')return false;
+ const q=s.errand;if(!q||q.phase==='fail')return false;
+ if(q.phase==='finish')return q.kind==='grandma'&&d>=s.d-4&&d<=q.d+max(31,s.speed*1.52);
  if(q.phase==='wait')return abs(d-q.startD)<max(29,s.speed*.93);
  if(q.kind==='cell')return abs(q.d-d)<18||q.cells.some(c=>!c.passed&&abs(c.d-d)<max(23,s.speed*.66));
  if(q.kind==='pig'&&abs(q.startD-d)<25)return true;
@@ -5028,7 +5559,11 @@ function roadQuests({s,seed,events,bank,duel,react,reward,view}){
    chosen.add(kind);s.missionCount++;s.missionBusy=true;
    next=s.distance+1860+rand()*1750;quiet=s.roadTime+39+rand()*24;
    if(kind==='race'){duel.start();return}
-   const px=side*3.76,at=s.d+max(98,v*2.88);
+   const px=side*3.53,at=s.d+max(98,v*2.88);
+   // 任务生成时，清出已经布在接人位置上的守卫，避免高亮光环里出现伤害区。
+   if(kind==='child'||kind==='grandma')for(let j=(s.nightPack?.length||0)-1;j>=0;j--){
+      const guard=s.nightPack[j];if(abs(guard.d-at)<max(30,v)&&guard.side===side)s.nightPack.splice(j,1)
+   }
    const q=s.errand={kind,phase:kind==='child'||kind==='grandma'?'wait':'chase',time:0,d:at,x:px,startD:at,startX:px,side,limit:16,cells:[],taken:0,beep:0};
    if(kind==='pig'){q.startD=s.d+max(41,v*1.45);q.x=-side*1.38;q.d=s.d+max(58,v*1.76);q.limit=13}
    if(kind==='cell'){
@@ -5062,7 +5597,7 @@ function roadQuests({s,seed,events,bank,duel,react,reward,view}){
       if(q.time>(q.phase==='finish'?2.18:1.5)){s.errand=null;s.missionBusy=false;quiet=max(quiet,s.roadTime+22)}
       return
    }
-   if(s.phase!=='road'||s.fork){stop(false);return}
+   if(s.phase!=='road'||s.fork){q.airExit=s.phase!=='road';stop(false);return}
    const speed=s.drive.sprint/3.6;
    if(q.phase==='wait'){
      const left=q.startD-s.d;
@@ -5383,7 +5918,14 @@ function rideScore(ac,track){
    switchTo(wanted,rate);
    setLevel((s.mode==='pause'?.17:s.mode==='end'?.37:1)*volume*(wanted==='sun'?.81:wanted==='sky'?.83:.74))
  }
- return {ready,tick,setLevel,master,get cue(){return title},get issue(){return issue}}
+ let demoGeneration=0;
+ function preview(station){
+   const ticket=++demoGeneration;
+   if(track.src)return;
+   if(!station){switchTo('sun');return}
+   ready.then(()=>{if(ticket===demoGeneration&&radios[station]&&!track.src)switchTo(station)})
+ }
+ return {ready,tick,setLevel,master,preview,get cue(){return title},get issue(){return issue}}
 }
 
 
@@ -5499,7 +6041,16 @@ function makeAudio(){
      case 'duelLost':pop([392,318,224],.422,.16);break;
      case 'rivalBrake':whoosh([1512,3811,1200],.217,.24);break;
      case 'goldAhead':tone([1147,1594,1744],.192,.175);break;
-     case 'credit':case 'bought':for(let j=0;j<(type?.value||1);j++){tone([1298,2060,1844],.25,.182,.13*j);pop([651,1240],.214,.235,.13*j+.033)}break;
+     case 'credit':case 'bought':
+       if(type?.reason==='air'){
+         if(type.sound!=='airCoin'||saveData.mute||!saveData.sfx)break;
+         const f=965*Math.pow(1.098,min(6,max(0,type.taken-1)));
+         tone([f*.8,f*1.113,f],.184,.161);
+         pop([f*.48,f*.92],.129,.09,.014,3000);
+         if(type.perfect){tone([f,f*1.38,f*1.32],.27,.115,.146);tone([f*.67,f*.99],.208,.053,.177)}
+         break
+       }
+       for(let j=0;j<(type?.value||1);j++){tone([1298,2060,1844],.25,.182,.13*j);pop([651,1240],.214,.235,.13*j+.033)}break;
      case 'skim':whoosh([246,3596,615],.235,.32);pop([410,1416,1190],.159,.14);break;
      case 'nitroReady':tone([822,1341,1713],.25,.19);break;
      case 'nitro':sweep('sawtooth',[72,248,180,583],.715,.136,0,768);whoosh([196,3820,1366,462],1.23,.48);break;
@@ -5617,7 +6168,7 @@ function createGarage(view,sim,sound){
    suit:'首次在挑战模式获得金币即赠送。换上深红驾驶服，和鹤望兰一起出发。',
    school:'浅灰西装配斜纹领带、蓝灰格裙与棕色乐福鞋。仅改变外观。',
    neon:'冷光轮圈和车底青色灯带，冲刺时留下蓝色光轨。可随时关闭。',
-   sound:'可切换 3 个频道。叫龙追击与机甲冲刺优先。',
+   sound:'点频道试听。装车后巡航随车播放，追击和飞行自动切换。',
    color:'解锁全部 5 款配色。关闭后恢复珊瑚红。'
  };
  const write=(el,v)=>{if(el.textContent!==String(v))el.textContent=v};
@@ -5653,7 +6204,7 @@ function createGarage(view,sim,sound){
     const button=e.target.closest('[data-choice]');if(!button||!variants[key])return;
     variant=button.dataset.choice;
     const i=P.getItem(key);
-    if(i.lv){P.use(key,undefined,variant);sound.play('button')}
+    if(i.lv){P.use(key,undefined,variant)}
     select(key,false,i.lv?'已切换 · '+variants[key][variant][0]:'预览 · '+variants[key][variant][0])
  };
  function lookAt(i,reset){
@@ -5674,6 +6225,7 @@ function createGarage(view,sim,sound){
  }
  function select(k,reset=true,status=''){
    if(key!==k||reset)variant=k==='color'?P.state.paint:k==='sound'?P.state.station:null;
+   if(k==='sound'||key==='sound')sound.score?.preview(k==='sound'?variant:null);
    key=k;
    variantsBox.innerHTML=variants[k]?Object.entries(variants[k]).map(([id,[name,hex]])=>'<button data-choice="'+id+'" aria-pressed="'+(variant===id)+'">'+(hex?'<i style="background:'+hex+'"></i>':'')+name+'</button>').join(''):'';
    const i=P.getItem(key),need=i.price??0,short=max(0,need-P.state.wallet);
@@ -5681,7 +6233,7 @@ function createGarage(view,sim,sound){
    expected=i.price;
    write(get('shopMoney'),P.state.wallet);
    rows();lookAt(i,reset);
-   write(get('itemNote'),details(i));write(get('tryTag'),(i.active||i.kind==='part'&&i.lv?'当前':'预览')+'  /  '+i.name);
+   write(get('itemNote'),key==='sound'&&variant==='dj'?'鬼火 DJ 在加速时播放。点另外两个频道试听巡航配乐。':details(i));write(get('tryTag'),(i.active||i.kind==='part'&&i.lv?'当前':'预览')+'  /  '+i.name);
    buy.disabled=active||i.locked||short>0;
    const label=i.locked?'待解锁':active?(i.wear?'已穿戴':'已满级'):i.price!==undefined?(i.kind==='part'?'升级':i.wear?'兑换并穿戴':'购买并安装'):i.wear?'换上':i.active?'关闭':'开启';
    buy.innerHTML=label+(need?`<span>${stamp02}${need}</span>`:'');
@@ -5708,6 +6260,7 @@ function createGarage(view,sim,sound){
  function close(){
    if(!opened)return;
    if(P.dirty)P.flush();
+   if(key==='sound')sound.score?.preview(null);
    opened=false;drag=null;shop.classList.add('hidden');get('landing').inert=false;
    view.equip(P.loadout());sim.s.kit=P.loadout();
    get('store').focus({preventScroll:true});
@@ -5784,7 +6337,12 @@ const helmet02=`<svg class="helmet" viewBox="0 0 88 84" aria-hidden="true">
 function rideInstruments(sim){
  const {s}=sim,P=rideProfile;
  get('play').insertAdjacentHTML('beforeend',`
- <div class="roadMoney hidden" id="roadMoney">${stamp02}<b id="cash">0</b><span id="earned">本局 +0</span></div>
+ <div class="roadMoney hidden" id="roadMoney">${stamp02}<b id="cash">0</b><span id="earned">本局 +0</span>
+   <div id="airCount" class="hidden" aria-live="polite" aria-atomic="true">
+    <div class="airHeadline"><b id="airTitle">空中金币</b><strong id="airAmount"></strong></div>
+    <div id="airSteps" aria-hidden="true"></div>
+    <div id="airBadge" class="hidden"></div>
+   </div></div>
  <div id="duelPanel" class="hidden" role="status">
    <div class="riderName">${helmet02}<em id="jobBadge"></em><b id="jobWho">小黄</b><span id="bet"></span></div>
    <div id="line02"></div>
@@ -5797,6 +6355,45 @@ function rideInstruments(sim){
  <div id="level02" class="hidden"></div>`);
  get('hud').querySelector('.gauge').insertAdjacentHTML('beforeend',`<div class="glass" id="nitroBar"><b>N₂O</b><span class="nitroTrack"><em></em></span><strong id="nitroPct">0%</strong></div>`);
  const panel=get('duelPanel'),call=get('raceCall'),bar=get('nitroBar'),fuel=bar.querySelector('em');
+ const ribbon=get('airCount'),steps=get('airSteps'),money=get('roadMoney'),symbol=money.firstElementChild;
+ let batch=null,shown=-1,perfectEnd=-1,badgeEnd=-1,popAt=-10,entryAt=-10;
+ function updateFlight(){
+   const row=s.airRow;
+   if(!row||!s.cityRun||s.phase!=='flight'){
+     if(batch!==null){
+       show('airCount',false);batch=null;shown=-1;money.classList.remove('inFlight');
+       symbol.style.transform='';get('cash').style.transform='';entryAt=popAt=-10
+     }
+     return
+   }
+   if(batch!==row.batch||shown<0){
+     ribbon.style.transform='';
+     batch=row.batch;shown=-1;show('airCount',true);money.classList.add('inFlight');
+     steps.innerHTML='<i></i>'.repeat(row.count);perfectEnd=badgeEnd=-1
+   }
+   const taken=row.taken,full=perfectEnd>s.t;
+   if(shown!==taken){
+     shown=taken;
+     write('airAmount',taken+'/'+row.count);
+     for(let i=0;i<steps.children.length;i++)steps.children[i].classList.toggle('taken',i<taken)
+   }
+   write('airTitle',full?'完美收集！':'空中金币');
+   ribbon.classList.toggle('complete',full);
+   show('airBadge',s.t<badgeEnd);
+   if(popAt>-1){
+     const t=clamp((s.t-popAt)/.4);
+     const bounce=1+.27*sin(PI*t)*(1-t)+.14*sin(3*PI*t)*(1-t);
+     get('cash').style.transform=t===1?'':'scale('+bounce+')';
+     symbol.style.transform=t===1?'':'rotate('+(-12+sin(t*PI)*24)+'deg) scale('+bounce+')';
+     if(t===1)popAt=-10
+   }
+   if(entryAt>-1){
+     const t=clamp((s.t-entryAt)/.39);
+     ribbon.style.transform=t===1?'':'scale('+(1+.13*sin(PI*t)*(1-t))+')';
+     if(t===1)entryAt=-10
+   }
+ }
+ function flightNotice(text,sec){write('airBadge',text);badgeEnd=s.t+sec}
  let till=0,noteTill=0,callTill=0,idleText='',last='';
  const taunts=[
    ['嘀嘀！借过借过！','前面 400 米，敢跟我比吗？'],
@@ -5816,12 +6413,24 @@ function rideInstruments(sim){
  }
  function event(k,data){
    if(k==='begin'||k==='menu'||k==='end'){
+     batch=null;shown=-1;show('airCount',false);money.classList.remove('inFlight');
+     symbol.style.transform='';get('cash').style.transform='';ribbon.style.transform='';entryAt=popAt=-10;
      till=noteTill=callTill=0;last='';show('roadMoney',s.cityRun);
      for(const id of ['duelPanel','level02','raceCall','medal02'])show(id,false);
      wallet()
    }
    if(k==='credit'){
-     wallet();till=s.t+2.85;
+     wallet();
+     if(data.reason==='air'||s.phase==='flight'&&s.airRow){
+       updateFlight();entryAt=s.t;popAt=s.t+.305;
+       if(data.perfect)perfectEnd=s.t+1.17;
+       if(!data.saved)flightNotice(P.issue,2.4);
+       else if(data.first)flightNotice('首金 · 驾驶服已解锁',2.3);
+       else if(data.reason==='road')flightNotice('地面金币  +'+data.value,1.25);
+       else if(data.reason!=='air')flightNotice('奇遇奖励  +'+data.value,1.25);
+       return
+     }
+     till=s.t+2.85;
      write('award02',({race:'赢了小黄！',road:'捡到金币！',child:'准时到校！',grandma:'接力成功！',pig:'找回小猪！',cell:'供电恢复！'}[data.reason])+'  +'+data.value);
      write('stampMsg',data.saved?(data.first?'首金成就 · 驾驶服已解锁':'已存入钱包 · 余额 '+data.balance):P.issue);
      get('medal02').classList.remove('hidden','credited');
@@ -5843,8 +6452,9 @@ function rideInstruments(sim){
  function draw(){
    if(s.mode==='menu'){if(last!==P.state.wallet){wallet();last=P.state.wallet}return}
    if(s.mode!=='ride')return;
-   show('medal02',s.t<till);show('raceCall',s.t<callTill);
-   show('level02',s.t<noteTill&&s.t>=till&&s.t>=callTill&&!s.warning);
+   updateFlight();
+   show('medal02',s.t<till&&!s.airRow);show('raceCall',s.t<callTill);
+   show('level02',s.t<noteTill&&s.t>=till&&s.t>=callTill&&!s.warning&&s.phase!=='flight');
    if(s.t<noteTill)write('level02',idleText);
    const d=s.drive,n=d.burn?d.burn/d.burnTicks:d.nitro;
    fuel.style.transform='scaleX('+n+')';
@@ -5853,9 +6463,12 @@ function rideInstruments(sim){
    const a=s.duel;
    const q=s.errand;
    show('duelPanel',!!(a||q));
+   const rush=get('rush');
    if(s.fork&&!s.fork.choice){
-     show('level02',true);write('level02',(s.x<0?'● 牧场':'○ 牧场')+'　'+max(0,Math.ceil(s.nextFork-s.d))+' m　'+(s.x>=0?'城市 ●':'城市 ○'))
-   }
+     const fork=(s.x<0?'● 牧场':'○ 牧场')+'　'+max(0,Math.ceil(s.nextFork-s.d))+' m　'+(s.x>=0?'城市 ●':'城市 ○');
+     if(s.phase==='flight'){if(rush.dataset.route!==fork)rush.dataset.route=fork}
+     else{show('level02',true);write('level02',fork)}
+   }else if(rush.hasAttribute('data-route'))rush.removeAttribute('data-route')
    if(q){
      const k=q.kind,win=q.phase==='finish',miss=q.phase==='fail',wait=q.phase==='wait',left=max(0,Math.ceil(q.d-s.d)),secs=max(0,Math.ceil(q.limit-q.time));
      panel.dataset.phase='errand';panel.dataset.kind=k;
@@ -5863,7 +6476,7 @@ function rideInstruments(sim){
      write('jobBadge',({child:'校',grandma:'✚',pig:'牧',cell:'ϟ'})[k]);
      write('bet',win?'完成':miss?'错过了':'+'+questPay[k]+' 金币');
      const ask=wait?(q.startX>0?'右边':'左边')+'接我 · '+left+' m':'';
-     const detail=win?({child:'赶上第一节课啦！',grandma:'谢谢你送我过来！',pig:'找到啦！谢谢小姑娘！',cell:'来电了，谢谢你！'})[k]:miss?'下次再见！':
+     const detail=win?({child:'赶上第一节课啦！',grandma:'谢谢你送我过来！',pig:'找到啦！谢谢小姑娘！',cell:'来电了，谢谢你！'})[k]:miss?(q.airExit?'起飞了，委托中断':'下次再见！'):
        wait?(k==='child'?'快迟到了！':'送我去救护车吧！')+'\n'+ask:
        k==='child'?'赶到校门 · '+left+' m　'+secs+'s':
        k==='grandma'?'追上救护车 · '+left+' m　'+secs+'s':
@@ -5892,14 +6505,358 @@ function rideInstruments(sim){
 
 ;
 
+// src/layout.js
+
+// 触屏布局单独存档。以每个按键在安全矩形内可移动的行程为 0~1，原版位置从 CSS 实测。
+// 改的是六个真实按钮本身，触控区域、按压动画、图标与可见位置始终一致。
+function createTouchLayout(view,sim,steer){
+ const names={left:'左转',right:'右转',jump:'跳跃',boost:'加速',brake:'刹车',summon:'召唤'},ids=Object.keys(names);
+ const db='ch02ride_layout_1',play=get('play'),touch=get('touch'),summon=get('summon');
+ let saved=read(),draft={},active=false,preview=false,selected='boost',drag=null,mode='',dirty=false,dirtySize=false;
+ let frame=null,pads={},base={},rect,overlay,probe,halo,flashTimer,resizePending=0;
+ function isObject(o){return o&&typeof o==='object'&&!Array.isArray(o)}
+ function read(){
+   try{
+     const data=JSON.parse(localStorage.getItem(db));
+     if(isObject(data)&&data.version===1)return data
+   }catch{}
+   return {version:1}
+ }
+ function valid(row){
+   const bounded=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
+   return isObject(row)&&ids.every(id=>{
+     const b=row[id];
+     return isObject(b)&&bounded(b.x,0,1)&&bounded(b.y,0,1)&&bounded(b.size,70,160)&&bounded(b.alpha,30,100)
+   })
+ }
+ function prepare(){
+   if(probe)return;
+   probe=document.createElement('div');probe.id='padBounds';probe.setAttribute('aria-hidden','true');
+   document.body.appendChild(probe);
+   if(typeof ResizeObserver!=='undefined')new ResizeObserver(requestLayout).observe(probe)
+ }
+ const orientation=()=>innerWidth>innerHeight?'landscape':'portrait';
+ function requestLayout(){
+   if(!resizePending)resizePending=requestAnimationFrame(()=>{
+     resizePending=0;release();dirtySize=true;
+     if(active){refresh();render()}else apply()
+   })
+ }
+ function bounds(){
+   const b=probe.getBoundingClientRect();
+   rect={l:b.left,t:b.top,r:b.right,b:b.bottom};
+ }
+ // 仅在起飞、转屏、切换分岔提示和应用布局时测量。绝不移动用户的按键。
+ let rushKey='';
+ function avoidRush(flying){
+   if(!flying){rushKey='';return}
+   const bar=get('rush'),buttons=mobileInput()&&!steer.isTouch();
+   const fork=bar.hasAttribute('data-route');
+   const key=innerWidth+'x'+innerHeight+'-'+buttons+'-'+fork;
+   if(key===rushKey||active)return;
+   rushKey=key;bar.style.removeProperty('bottom');
+   if(!buttons)return;
+   const box=bar.getBoundingClientRect(),em=parseFloat(getComputedStyle(bar).fontSize);
+   const left=box.left-6,right=box.right+6,extra=fork?3*em:0;
+   const blocks=['left','right','jump'].map(id=>get(id).getBoundingClientRect()).filter(b=>b.width&&b.left<right&&b.right>left);
+   const free=y=>blocks.every(b=>y+box.height+7<=b.top||y-extra-7>=b.bottom);
+   if(free(box.top))return;
+   prepare();bounds();
+   const options=[rect.b-box.height-2,...blocks.flatMap(b=>[b.top-box.height-8,b.bottom+extra+8])];
+   const best=options.filter(y=>y-extra>=Math.max(rect.t,innerHeight*.31)&&y+box.height<=rect.b&&free(y))
+    .sort((a,b)=>Math.abs(a-box.top)-Math.abs(b-box.top))[0];
+   if(best!==undefined)bar.style.bottom=(innerHeight-best-box.height)+'px'
+ }
+ function apply(){
+   rushKey='';
+   if(active)return;
+   if(!mobileInput()||steer.isTouch()||!valid(saved[orientation()])){
+     play.classList.remove('customPads');return
+   }
+   prepare();mode=orientation();measure();place(saved[mode])
+ }
+ function measure(){
+   bounds();
+   const slide=play.classList.contains('swipe'),air=touch.classList.contains('inSky');
+   play.classList.remove('customPads','swipe');touch.classList.remove('inSky');
+   for(const id of ids){
+     const el=get(id),b=el.getBoundingClientRect();
+     base[id]={x:b.x+b.width*.5,y:b.y+b.height*.5,d:b.width||48,alpha:id==='summon'?100:94}
+   }
+   play.classList.toggle('swipe',slide);touch.classList.toggle('inSky',air)
+ }
+ function sizeRange(id){
+   const d=base[id].d;
+   return {min:Math.min(100,Math.max(70,Math.ceil(44/d))),max:Math.min(160,Math.max(100,Math.floor(Math.min(rect.r-rect.l,rect.b-rect.t)*100/d)))}
+ }
+ function encode(p){
+   return {x:clamp((p.x-p.d/2-rect.l)/Math.max(1,rect.r-rect.l-p.d)),y:clamp((p.y-p.d/2-rect.t)/Math.max(1,rect.b-rect.t-p.d)),size:p.size,alpha:p.alpha}
+ }
+ function position(id,row){
+   const source=base[id],limit=sizeRange(id),size=clamp(row?.size??100,limit.min,limit.max),d=source.d*size/100;
+   const x=row?rect.l+d/2+row.x*(rect.r-rect.l-d):source.x;
+   const y=row?rect.t+d/2+row.y*(rect.b-rect.t-d):source.y;
+   return {id,x,y,d,size,alpha:row?.alpha??source.alpha}
+ }
+ // 按键半径和安全区边界构成有限个候选点。吸附最近的无重叠位置，避免靠边或大小改变时相互盖住。
+ function fit(p,others){
+   const r=p.d*.5,minX=rect.l+r,maxX=rect.r-r,minY=rect.t+r,maxY=rect.b-r;
+   if(maxX<minX||maxY<minY)return null;
+   const x0=clamp(p.x,minX,maxX),y0=clamp(p.y,minY,maxY);
+   function free(x,y){
+     for(const q of others){
+       const gap=(p.d+q.d)/2+5;
+       if((x-q.x)**2+(y-q.y)**2<(gap-.04)**2)return false
+     }
+     return true
+   }
+   if(free(x0,y0))return {...p,x:x0,y:y0};
+   const xs=[x0,minX,maxX],ys=[y0,minY,maxY];
+   for(const q of others){
+     const gap=(p.d+q.d)/2+5;
+     xs.push(q.x-gap,q.x+gap);ys.push(q.y-gap,q.y+gap);
+     const dist=Math.hypot(x0-q.x,y0-q.y);
+     if(dist>0&&dist<gap){xs.push(q.x+(x0-q.x)*gap/dist);ys.push(q.y+(y0-q.y)*gap/dist)}
+   }
+   let nearest=null,cost=Infinity;
+   for(const x of xs)for(const y of ys){
+     if(x<minX||x>maxX||y<minY||y>maxY)continue;
+     const distance=(x-x0)**2+(y-y0)**2;
+     if(distance<cost&&free(x,y)){nearest={...p,x,y};cost=distance}
+   }
+   return nearest
+ }
+ function paint(p){
+   const el=get(p.id),v=el.style;
+   v.setProperty('--keyX',p.x-p.d/2+'px');v.setProperty('--keyY',p.y-p.d/2+'px');
+   v.setProperty('--keyD',p.d+'px');v.setProperty('--keyOpacity',p.alpha/100);
+   if(active&&selected===p.id){
+     halo.style.left=p.x+'px';halo.style.top=p.y+'px';
+     halo.style.width=halo.style.height=p.d+10+'px'
+   }
+ }
+ function place(row){
+   const custom=valid(row),list=[];
+   for(const id of ids){
+     const k=fit(position(id,custom?row[id]:null),list);
+     if(!k){
+       if(custom){place(null);return}
+       play.classList.remove('customPads');return
+     }
+     list.push(k)
+   }
+   play.classList.add('customPads');
+   for(const p of list){pads[p.id]=p;paint(p)}
+ }
+ function writeDraft(){
+   const row={};
+   for(const id of ids)row[id]=encode(pads[id]);
+   draft[mode]=row
+ }
+ function flash(text){
+   const hint=get('padHint');hint.textContent=text;hint.hidden=false;
+   clearTimeout(flashTimer);flashTimer=setTimeout(()=>hint.hidden=true,2050)
+ }
+ function select(id){
+   selected=id;const p=pads[id],limit=sizeRange(id),size=get('padSize');
+   get('padKey').textContent=names[id];size.min=limit.min;size.max=limit.max;
+   size.value=p.size;get('padAlpha').value=p.alpha;
+   for(const k of ids)get(k).classList.toggle('chosenPad',k===id);
+   paint(p);values()
+ }
+ function values(){
+   for(const id of ['padSize','padAlpha']){
+     const slider=get(id);
+     get(id+'Value').textContent=slider.value+'%';
+     slider.style.setProperty('--amount',(slider.value-slider.min)*100/(slider.max-slider.min||1)+'%')
+   }
+ }
+ function adjust(e){
+   if(!active||preview)return;
+   const p=pads[selected],size=+get('padSize').value,alpha=+get('padAlpha').value;
+   const next=fit({...p,size,alpha,d:base[selected].d*size/100},Object.values(pads).filter(q=>q!==p));
+   if(!next){select(selected);flash('附近空间不足，先挪开其他按键');return}
+   pads[selected]=next;paint(next);values();writeDraft()
+ }
+ function prevent(e){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation()}
+ function begin(e){
+   if(!active)return;
+   const b=e.target.closest('button');prevent(e);
+   if(!b||!ids.includes(b.id)||preview||drag||e.button>0)return;
+   select(b.id);
+   const p=pads[b.id];
+   drag={id:e.pointerId,key:b.id,dx:e.clientX-p.x,dy:e.clientY-p.y};
+   try{b.setPointerCapture(e.pointerId)}catch{}
+   overlay.classList.add('dragPad')
+ }
+ function move(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   prevent(e);
+   const p=pads[drag.key],x=e.clientX-drag.dx,y=e.clientY-drag.dy;
+   if(Math.abs(x-p.x)+Math.abs(y-p.y)<.5)return;
+   const next=fit({...p,x,y},Object.values(pads).filter(q=>q!==p));
+   if(next){pads[p.id]=next;paint(next);writeDraft()}
+ }
+ function release(e){
+   if(!drag||e&&e.pointerId!==undefined&&drag.id!==e.pointerId)return;
+   if(e?.type==='pointerup')move(e);
+   const prev=drag;drag=null;
+   overlay.classList.remove('dragPad');
+   const el=get(prev.key);
+   if(el.hasPointerCapture?.(prev.id))el.releasePointerCapture(prev.id)
+ }
+ function togglePreview(v){
+   release();preview=v;overlay.classList.toggle('testPads',v);play.classList.toggle('padPreview',v);
+   get('padHint').hidden=true
+ }
+ function refresh(){
+   release();mode=orientation();
+   get('padDirection').textContent=mode==='portrait'?'竖屏':'横屏';
+   measure();place(draft[mode]);select(selected)
+ }
+ function reset(){
+   release();delete draft[mode];refresh();
+   flash('已恢复当前方向的默认位置，保存后生效')
+ }
+ function saveLayout(){
+   release();
+   try{
+     const raw=JSON.stringify(draft);
+     localStorage.setItem(db,raw);
+     if(localStorage.getItem(db)!==raw)throw Error('layout write');
+     saved=read()
+   }catch{flash('未能保存布局，请确认本机存储可用');return}
+   if(steer.isTouch()){
+     saveData.touchMode='buttons';
+     if(!save()){
+       saveData.touchMode='swipe';flash('布局已存，暂时无法启用按键，请检查本机存储');return
+     }
+     document.querySelectorAll('[data-input]').forEach(b=>b.classList.toggle('on',b.dataset.input==='buttons'))
+   }
+   close()
+ }
+ function build(){
+   prepare();
+   overlay=document.createElement('section');overlay.id='controlEditor';overlay.hidden=true;
+   overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','自定义按键布局');overlay.setAttribute('aria-modal','true');
+   overlay.innerHTML=`<div id="padHalo"></div><div id="padPanel">
+     <div class="padTitle">${icon('pad')}<strong>自定义按键布局</strong><small id="padDirection"></small><span>拖动按键调整位置</span></div>
+     <div class="padActions">
+       <button id="padCancel" type="button">取消</button>
+       <button id="padReset" type="button">${icon('retry')}恢复默认</button>
+       <button id="padView" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>预览</button>
+       <button id="padSave" type="button"></button>
+     </div>
+     <div class="padFields">
+       <b id="padKey"></b>
+       <label>大小<input aria-label="按键大小" id="padSize" type="range" min="70" max="160"><output id="padSizeValue" for="padSize"></output></label>
+       <label>透明度<input aria-label="按键透明度" id="padAlpha" type="range" min="30" max="100"><output id="padAlphaValue" for="padAlpha"></output></label>
+     </div>
+   </div>
+   <button id="padEdit" type="button">${icon('pad')}返回编辑</button><div id="padHint" role="status" hidden></div>`;
+   document.body.appendChild(overlay);imgs(overlay);halo=get('padHalo');
+   get('padSave').onclick=saveLayout;get('padReset').onclick=reset;get('padCancel').onclick=close;
+   get('padView').onclick=()=>togglePreview(true);get('padEdit').onclick=()=>togglePreview(false);
+   // 一次快速拖动后，WebView 有时会吞掉紧接着的合成 click。
+   // 工具栏直接确认同一手指在按钮内的抬起，并阻止该次触摸重复合成 click。
+   // 鼠标和键盘保留原生按钮行为，滑块继续使用浏览器的 input 事件。
+   for(const b of overlay.querySelectorAll('button')){
+     let finger=null;
+     b.addEventListener('touchstart',e=>{
+       if(e.cancelable)e.preventDefault();
+       if(active&&!drag&&e.touches.length===1)finger=e.changedTouches[0].identifier
+     },{passive:false});
+     b.addEventListener('touchcancel',()=>{finger=null});
+     b.addEventListener('touchend',e=>{
+       if(e.cancelable)e.preventDefault();
+       const t=Array.from(e.changedTouches).find(t=>t.identifier===finger);
+       if(!t)return;
+       finger=null;
+       if(active&&!drag&&!e.touches.length&&b.contains(document.elementFromPoint(t.clientX,t.clientY)))b.click()
+     },{passive:false})
+   }
+   get('padSize').oninput=get('padAlpha').oninput=adjust;
+   play.addEventListener('pointerdown',begin,true);
+   play.addEventListener('click',e=>{if(active)prevent(e)},true);
+   window.addEventListener('pointermove',move,true);
+   for(const type of ['pointerup','pointercancel','lostpointercapture','blur','pagehide'])window.addEventListener(type,release,true);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
+ }
+ function open(){
+   if(active||!mobileInput()||!['menu','pause'].includes(sim.s.mode))return;
+   if(!overlay)build();
+   const s=sim.s;
+   saved=read();draft={...saved};active=true;dirty=true;
+   frame={menu:s.mode==='menu',hide:play.classList.contains('hidden'),
+     air:touch.classList.contains('inSky'),boost:get('boost').classList.contains('ready'),jumpText:get('jumpLabel').textContent,boostText:get('boostLabel').textContent,
+     summon:summon.classList.contains('hidden'),focus:document.activeElement};
+   document.body.classList.add('arrangingPads');
+   get('landing').inert=get('shade').inert=true;
+   play.classList.remove('hidden','swipe');play.classList.add('arrange');play.classList.toggle('fromLanding',frame.menu);
+   touch.classList.remove('inSky');touch.setAttribute('aria-hidden','false');summon.classList.remove('hidden');
+   get('boost').classList.add('ready');get('jumpLabel').textContent='跳跃';get('boostLabel').textContent='加速';
+   overlay.hidden=false;get('padSave').textContent=steer.isTouch()?'保存并启用按键':'保存布局';
+   selected='boost';togglePreview(false);refresh();render();
+   get('padCancel').focus({preventScroll:true})
+ }
+ function render(){
+   if(!active||(!dirty&&!dirtySize))return;
+   dirty=false;dirtySize=false;
+   const s=sim.s;
+   // 主菜单用当前人物、车辆、场景切到骑行镜头。暂停入口沿用本局镜头和位置，全程不推进模拟。
+   view.frame(frame.menu?{...s,mode:'ride',menu:0}:s);view.draw()
+ }
+ function close(){
+   if(!active)return;
+   release();clearTimeout(flashTimer);
+   active=false;overlay.hidden=true;
+   document.body.classList.remove('arrangingPads');get('landing').inert=get('shade').inert=false;
+   play.classList.remove('arrange','padPreview','fromLanding');
+   play.classList.toggle('hidden',frame.hide);
+   touch.classList.toggle('inSky',frame.air);summon.classList.toggle('hidden',frame.summon);
+   get('boost').classList.toggle('ready',frame.boost);
+   get('jumpLabel').textContent=frame.jumpText;get('boostLabel').textContent=frame.boostText;
+   for(const id of ids)get(id).classList.remove('chosenPad');
+   steer.configure();apply();
+   if(frame.focus?.isConnected)frame.focus.focus({preventScroll:true});
+   frame=null
+ }
+ function back(){if(preview)togglePreview(false);else close()}
+ window.addEventListener('resize',requestLayout);
+ window.visualViewport?.addEventListener('resize',requestLayout);
+ apply();
+ return {get active(){return active},apply,open,render,back,avoidRush}
+}
+
+
+
+;
+
 // src/ui.js
 
-const dbKey='ch02ride_v01',storeGet=()=>{try{return JSON.parse(localStorage.getItem(dbKey)||'{}')||{}}catch(e){return {}}};
+const dbKey='ch02ride_v01';
 const mobileInput=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches;
-let saveData=Object.assign({score:0,distance:0,quality:mobileInput()?0:1,sfx:.52,music:.55,mute:false,skyCycle:false,taught:false,touchMode:"swipe"},storeGet());
-// 一次性切换旧版混合手势，之后尊重用户在设置里选的辅助按键。
-if(saveData.touchRevision!==2){saveData.touchMode='swipe';saveData.touchRevision=2;saveData.splitTaught=false}
-function save(){try{localStorage.setItem(dbKey,JSON.stringify(saveData))}catch(e){}}
+const prefs=rideRecord({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},dbKey,
+  o=>['score','distance','challengeBest'].every(k=>o[k]===undefined||Number.isFinite(o[k])&&o[k]>=0));
+let prefsIssue='',prefsInitial=null;
+try{prefsInitial=prefs.load()}catch{prefsIssue='设置读取异常，已保护旧设置与成绩'}
+let saveData={score:0,distance:0,quality:mobileInput()?0:1,sfx:.52,music:.55,mute:false,skyCycle:false,taught:false,touchMode:'swipe',touchRevision:2,...prefsInitial?.value};
+if(!['buttons','swipe'].includes(saveData.touchMode))saveData.touchMode='swipe';
+if(![0,1,2].includes(saveData.quality))saveData.quality=mobileInput()?0:1;
+for(const k of ['sfx','music'])if(!Number.isFinite(saveData[k])||saveData[k]<0||saveData[k]>1)saveData[k]=.52;
+let prefSeen={...saveData};
+function save(){
+ if(!prefsInitial)return false;
+ try{
+   const source=prefs.load();
+   if(prefsInitial.text!==null&&source.text===null)throw Error('暂时无法读取旧设置');
+   const updated=source.text===null?{...saveData}:{...source.value};
+   for(const k of Object.keys(saveData))if(saveData[k]!==prefSeen[k]){
+     updated[k]=['score','distance','challengeBest'].includes(k)?Math.max(source.value[k]||0,saveData[k]):saveData[k]
+   }
+   prefsInitial=prefs.write(source,updated);prefSeen={...saveData};prefsIssue='';return true
+ }catch{prefsIssue='设置暂未保存，请检查存储空间';return false}
+}
 function show(id,open){get(id).classList.toggle('hidden',!open)}
 function imgs(parent=document){
  for(let el of parent.querySelectorAll('i[data-i]'))el.innerHTML='<svg aria-hidden="true"><use href="#i-'+el.dataset.i+'"/></svg>'
@@ -5983,8 +6940,10 @@ function ui(view,sim,sound){
  function syncDay(){cycle.setAttribute('aria-pressed',!!saveData.skyCycle);cycle.title=saveData.skyCycle?'昼夜循环已开启':'昼夜循环已关闭';cycle.querySelector('b').textContent=saveData.skyCycle?'循环':'昼夜'}
  cycle.onclick=()=>{saveData.skyCycle=!saveData.skyCycle;syncDay();save()};syncDay();
  imgs();setMute();logo();
+ const layout=createTouchLayout(view,sim,steer);
+ const layoutEntry=()=>mobileInput()?btn('自定义按键布局','layout','gear'):'';
  function settings(){
-   return `${mobileInput()?`<div class="setting"><span>触屏操作</span><div class="choices">${[["swipe","左右分区"],["buttons","按键"]].map(([x,t])=>`<button class="${saveData.touchMode===x?"on":""}" data-input="${x}">${t}</button>`).join("")}</div></div>`:""}<label class="setting">音效音量 <input aria-label="音效音量" id="fx" type="range" min="0" max="100" value="${Math.round(saveData.sfx*100)}"></label>
+   return `${prefsIssue?'<div class="hint">'+prefsIssue+'</div>':""}${mobileInput()?`<div class="setting"><span>触屏操作</span><div class="choices">${[["swipe","左右分区"],["buttons","按键"]].map(([x,t])=>`<button class="${saveData.touchMode===x?"on":""}" data-input="${x}">${t}</button>`).join("")}</div></div>`:""}${layoutEntry()}<label class="setting">音效音量 <input aria-label="音效音量" id="fx" type="range" min="0" max="100" value="${Math.round(saveData.sfx*100)}"></label>
    <label class="setting">音乐音量 <input aria-label="音乐音量" id="music" type="range" min="0" max="100" value="${Math.round(saveData.music*100)}"></label>
    <div class="setting"><span>追击特写</span><div class="choices">${['开','关'].map((x,i)=>`<button class="${Number(saveData.cameo===false)===i?'on':''}" data-camera="${i}">${x}</button>`).join('')}</div></div>
    <div class="setting"><span>全部声音</span><div class="choices">${['开','关'].map((x,i)=>`<button class="${Number(saveData.mute)===i?'on':''}" data-m="${i}">${x}</button>`).join('')}</div></div>
@@ -5995,7 +6954,7 @@ function ui(view,sim,sound){
  function setPrefs(){
    get('trackName').textContent=fileName;
    for(const el of document.querySelectorAll('[data-input]'))el.onclick=()=>{
-     saveData.touchMode=el.dataset.input;save();steer.reset();steer.configure();
+     saveData.touchMode=el.dataset.input;save();steer.reset();steer.configure();layout.apply();
      document.querySelectorAll('[data-input]').forEach(b=>b.classList.toggle('on',b===el))
    };
    for(const el of document.querySelectorAll('[data-camera]'))el.onclick=()=>{
@@ -6052,22 +7011,22 @@ function ui(view,sim,sound){
        keyRow('召唤鹤望兰','能量满后点击剪刀'):
        mobileInput()?keyRow('左侧方向键','按住转向')+keyRow('右侧按键','加速、跳跃和刹车')+keyRow('召唤鹤望兰','能量满后点击剪刀'):
        keyRow('左右移动','A / D 或方向键')+keyRow('跳跃 / 升高','空格键')+keyRow('持续加速','按住 Shift')+keyRow('召唤鹤望兰','满能量后按 E 或点剪刀')+keyRow('减速','按住 S 或 ↓');
-     content+=`<div class="hint huntHelp"><b>挑战模式</b>　每公里加快节奏。单局每隔 2–3 公里出现一枚金币，重开重新计算，飞行经过时会自动吸取。路口左行进牧场，右行留城市。打开绿色昼夜开关后，注意夜间路边的叫龙。金币自动保存在本机，首次获得赠送驾驶服。</div>
+     content+=`<div class="hint huntHelp"><b>挑战模式</b>　每公里加快节奏。单局每隔 2–3 公里出现一枚地面金币，飞过时自动吸取。每次起飞后还有 ${AirCoinConfig.count} 枚空中金币，沿着金币路线即可吸附。路口左行进牧场，右行留城市。打开绿色昼夜开关后，注意夜间路边的叫龙。金币自动保存在本机，首次获得赠送驾驶服。</div>
      <div class="hint"><b>贴车超越</b>　擦肩攒氮气，满槽后重新长按加速喷射。速度越快、间距越小，擦肩得分越高。骑行得分会给剪刀充能，能量满后召唤鹤望兰冲刺 8 秒。满改氮气最高 250 km/h，机甲最高 575 km/h。</div><div class="hint"><b>路上奇遇</b>　每局最多两次。赢小黄、送学生到校、把奶奶送到救护车各得 3 枚，追上小猪得 4 枚，集齐四块电池并抵达电站得 5 枚。靠近路边乘客自动接人，飞行会中断地面委托。</div>
      <div class="hint"><b>保命技巧</b>　听见咆哮注意车后，离开爪影红区或起跳。蜂蜜牛排回 1 颗心，花瓣挡一次撞击，电池补召唤能量。</div>`+btn('知道了','dismiss','',1)
    }else if(name==='records'){
      title='我的战绩';const u=rideProfile.state;
-     content=stat('历史最高分','cup',comma(saveData.score))+stat('最远距离','road',comma(saveData.distance)+' m')+stat('挑战最高分','check',comma(saveData.challengeBest||0))+stat('赢过小黄','bolt',u.wins+' 次')+stat('路上拾取','star',u.picked+' 枚')+stat('累计金币','cup',u.total+' 枚')+stat('当前余额','shop',u.wallet+' 枚')+`<div class="hint">${u.owned.suit?'首金成就已达成 · 驾驶服已解锁':'在挑战模式首次获得金币，可解锁驾驶服'}</div>`+btn('返回','dismiss','',1)
+     content=(rideProfile.issue||prefsIssue?'<div class="hint">'+(rideProfile.issue||prefsIssue)+'</div>':'')+stat('历史最高分','cup',comma(saveData.score))+stat('最远距离','road',comma(saveData.distance)+' m')+stat('挑战最高分','check',comma(saveData.challengeBest||0))+stat('赢过小黄','bolt',u.wins+' 次')+stat('路上拾取','star',u.picked+' 枚')+stat('空中拾取','star',(u.airPicked||0)+' 枚')+stat('累计金币','cup',u.total+' 枚')+stat('当前余额','shop',u.wallet+' 枚')+`<div class="hint">${u.owned.suit?'首金成就已达成 · 驾驶服已解锁':'在挑战模式首次获得金币，可解锁驾驶服'}</div>`+btn('返回','dismiss','',1)
    }else if(name==='settings'){
      title='游戏设置';content=settings()
    }else if(name==='pause'){
-     title=s.phase==='road'?'骑行暂停':'飞行暂停';content=stat('本次距离','road',comma(s.distance)+' m')+btn('继续骑行','resume','start',1)+btn('游戏设置','settings','gear')+`<div class="actions">${btn('重新开始','retry','retry')}${btn('主菜单','menu','home')}</div>`
+     title=s.phase==='road'?'骑行暂停':'飞行暂停';content=stat('本次距离','road',comma(s.distance)+' m')+btn('继续骑行','resume','start',1)+layoutEntry()+btn('游戏设置','settings','gear')+`<div class="actions">${btn('重新开始','retry','retry')}${btn('主菜单','menu','home')}</div>`
    }else if(name==='end'){
      title=s.newBest?'新纪录！':'本局结束';
-     const pay=s.cityRun?`<div class="cashEnd">${stamp02}<b>本局 +${s.coins}</b><span>余额 ${rideProfile.state.wallet}</span></div><div class="cashSub">拾取 +${s.roadCoins}　·　竞速 +${3*s.wins}　·　委托 +${s.jobCoins}</div>`+(s.firstSuit?'<div class="unlock02">首金成就！已获得鹤望兰驾驶服</div>':'')+(rideProfile.issue?'<div class="hint">'+rideProfile.issue+'</div>':''):'';
+     const pay=s.cityRun?`<div class="cashEnd">${stamp02}<b>本局 +${s.coins}</b><span>余额 ${rideProfile.state.wallet}</span></div><div class="cashSub sourceSummary"><span>地面金币 <b>+${s.roadCoins}</b></span><span>空中金币 <b>+${s.airCoins}</b></span><span>奇遇奖励 <b>+${s.coins-s.roadCoins-s.airCoins}</b></span></div>`+(s.firstSuit?'<div class="unlock02">首金成就！已获得鹤望兰驾驶服</div>':'')+(rideProfile.issue?'<div class="hint">'+rideProfile.issue+'</div>':''):'';
      content='<section class="endData">'+pay+'<canvas width="300" height="263" id="finishFace"></canvas>'+stat('本次距离','road',comma(s.distance)+' m')+stat('本次得分','star',comma(s.score))+stat('擦肩得分','bolt',comma(s.skimScore))+stat('鹤望兰冲刺','snip',s.flights+' 次')+(s.hearts?stat('牛排回血','heart',s.hearts+' 颗'):'')+(s.pursuits?stat('甩开叫龙 / 闪避','bolt',s.outpaced+' / '+s.evades):'')+stat('历史最高分','cup',comma(saveData.score))+'</section><div class="endBtns">'+btn('再来一局','retry','retry',1)+btn('返回主菜单','menu','home')+'</div>'
    }
-   get('dialogTitle').textContent=title;get('contents').innerHTML=content;
+   get('dialogTitle').textContent=title;get('panel').classList.toggle('finishPanel',name==='end');get('contents').classList.toggle('resultList',name==='end');get('contents').innerHTML=content;
    get('contents').scrollTop=0;imgs(get('contents'));get('close').hidden=name==='end';get('close').style.display=name==='end'?'none':'';
    get('contents').querySelectorAll('[data-do]').forEach(el=>el.onclick=()=>action(el.dataset.do));
    if(name==='settings')setPrefs();
@@ -6076,6 +7035,7 @@ function ui(view,sim,sound){
  }
  function hideDialog(){show('shade',false);dialog='';if(document.activeElement)document.activeElement.blur()}
  function action(k){
+   if(k==='layout'){layout.open();return}
    if(k==='dismiss'){
      if(dialog==='end')return;
      if(dialog==='settings'&&s.mode==='pause'){open('pause');return}
@@ -6098,6 +7058,7 @@ function ui(view,sim,sound){
  document.addEventListener('pointerdown',e=>{sound.unlock();if(e.target.closest('button')&&!e.target.closest('#touch'))sound.play('button')},true);
  const map={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'brake',ArrowDown:'brake'};
  window.addEventListener('keydown',e=>{
+   if(layout.active){if(e.key==='Escape'&&!e.repeat)layout.back();return}
    if(shop.opened){if(e.key==='Escape'&&!e.repeat)shop.close();return}
    if(e.key==='Escape'&&!e.repeat){if(dialog)action('dismiss');else sim.pause(true);return}
    if(dialog)return;
@@ -6114,8 +7075,9 @@ function ui(view,sim,sound){
  for(let k of ['left','right','brake','jump','boost']){
    let button=get(k);
    button.addEventListener('pointerdown',e=>{
-     e.preventDefault();if(s.mode!=='ride')return;
-     const existing=pressing(k);button.setPointerCapture(e.pointerId);pressed.set(e.pointerId,k);button.classList.add('held');if(existing)return;
+     e.preventDefault();if(s.mode!=='ride'||e.button>0||pressed.has(e.pointerId)||layout.active)return;
+     const existing=pressing(k);try{button.setPointerCapture(e.pointerId)}catch{}
+     pressed.set(e.pointerId,k);button.classList.add('held');if(existing)return;
      if(k==='jump')sim.jump();else if(k==='boost')sim.boost();else{sim.keys[k]=true;if(k!=='brake')s.target=undefined}
    })
  }
@@ -6123,8 +7085,19 @@ function ui(view,sim,sound){
    const k=pressed.get(e.pointerId);if(!k)return;pressed.delete(e.pointerId);
    if(![...pressed.values()].includes(k)){get(k).classList.remove('held');if(!pressing(k)){sim.keys[k]=false;if(k==='boost')sim.release()}}
  }
+ window.addEventListener('resize',()=>{
+   if(!pressed.size)return;
+   for(const pointerId of [...pressed.keys()])release({pointerId})
+ });
+ // 捕获只负责收到抬手。手指滑出圆形按钮后松开该指的操作，保留其他手指的输入。
+ function releaseOutsidePad(e){
+   const k=pressed.get(e.pointerId);if(!k)return;
+   const b=get(k).getBoundingClientRect(),r=b.width*.5;
+   if(!e.buttons||Math.hypot(e.clientX-b.left-r,e.clientY-b.top-b.height*.5)>r+Math.max(7,r*.21))release(e)
+ }
+ window.addEventListener('pointermove',releaseOutsidePad,{passive:true});
  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);window.addEventListener('lostpointercapture',release);
- window.skyBack=()=>{if(shop.opened){shop.close();return true}if(dialog==='end'){action('menu');return true}if(dialog){action('dismiss');return true}if(s.mode==='ride'||s.mode==='intro'){sim.pause(true);return true}return false};
+ window.skyBack=()=>{if(layout.active){layout.back();return true}if(shop.opened){shop.close();return true}if(dialog==='end'){action('menu');return true}if(dialog){action('dismiss');return true}if(s.mode==='ride'||s.mode==='intro'){sim.pause(true);return true}return false};
  const hidePage=()=>{if(rideProfile.dirty)rideProfile.flush();if(s.mode==='ride'||s.mode==='intro')sim.pause(true);sound.suspend()};
  window.skyPause=hidePage;window.addEventListener('pagehide',hidePage);window.addEventListener('blur',hidePage);window.addEventListener('focus',()=>{if(!document.hidden&&sound.ctx)sound.unlock()});document.addEventListener('visibilitychange',()=>{if(document.hidden)hidePage();else sound.unlock()});
  function event(k,data){
@@ -6185,7 +7158,9 @@ function ui(view,sim,sound){
    meter.classList.toggle('ready',D.scissors);
    get('boost').classList.add('ready');write('boostLabel',D.boost?'疾驰':'加速');
    write('jumpLabel',air?'升高':'跳跃');get('touch').classList.toggle('inSky',air);show('summon',D.scissors&&s.mode==='ride');
+   layout.avoidRush(phase==='flight');
    get('roadNote').dataset.event=s.warning?(s.chase?'rear':'crossing'):'';
+   get("play").classList.toggle("rearAlert",!get("hunt").classList.contains("hidden"));
    const note=s.hunt||s.race||s.duel||s.errand||air&&phase!=='return'?'':s.warning||(s.phase==='hover'?'前方路口 · 滑翔等待':s.phase==='return'?'安全归位':s.shield?'✿ 花瓣护盾':s.iframes>0?'保护 '+s.iframes.toFixed(1)+' s':'');
    show('roadNote',!!note);write('roadNote',note);
    document.querySelectorAll('.heartBox i').forEach((x,i)=>{x.classList.toggle('off',i>=s.life);x.classList.toggle('healing',s.collection>0&&i===s.life-1)});
@@ -6197,7 +7172,7 @@ function ui(view,sim,sound){
    b.style.transform=`translate(${clamp(x+W*.612,2,w-W-4)}px,${max(h*.112,y-W*.732)}px) scale(${sc})`;
    b=get('bonus');b.style.opacity=clamp((happy-s.t)*4.6);b.style.transform=`translate(${clamp(x-W*1.63,10,w-175)}px,${max(85,y-48+(happy-s.t)*44)}px)`;
  }
- return {draw,event,shop,steer,get dialog(){return dialog}}
+ return {draw,event,shop,steer,layout,get dialog(){return dialog}}
 }
 
 
@@ -6409,7 +7384,59 @@ function makeVFX(view,sim){
    }
    o.v=velocity;o.life=o.max=life;o.size=size;o.obj.visible=true;o.obj.position.copy(pos);o.obj.material.color.set(col);o.obj.scale.setScalar(.001)
  }
+ // 在已有特效画布内复用收币轨迹。坐标来自机甲拾取点与钱包中的实物图标。
+ const sparks=Array.from({length:3},()=>({live:false})),anchor=V();
+ let sparkHead=0;
+ function goldStar(x,y,r,angle,arms=4){
+   ctx.beginPath();
+   for(let i=0;i<arms*2;i++){
+     const k=r*(i%2?.37:1),a=i*PI/arms+angle;
+     ctx.lineTo(x+cos(a)*k,y+sin(a)*k)
+   }
+   ctx.closePath();ctx.stroke();ctx.fill()
+ }
+ function collectFX(data){
+   const a=sparks[sparkHead++%sparks.length],to=get('roadMoney').firstElementChild.getBoundingClientRect();
+   a.live=true;a.start=s.t;a.place=true;a.dy=data.y;a.dx=data.x-s.x;a.dz=data.d-s.d;a.n=data.taken;
+   a.tx=(to.left+to.width*.5)/innerWidth;a.ty=(to.top+to.height*.5)/innerHeight;a.size=to.height
+ }
+ function paintAir(w,h){
+   if(s.phase!=='flight'||!s.airRow)return;
+   const unit=min(w,h);
+   for(const a of sparks){
+     if(!a.live)continue;
+     const t=(s.t-a.start)/.47;
+     if(t>=1){a.live=false;continue}
+     if(a.place){
+        if(view.airTrail)view.airTrail.pickupPoint(anchor);
+        else roadPoint(s.d+a.dz,s.x+a.dx,a.dy,anchor);
+        anchor.project(view.camera);
+        a.x=clamp((1+anchor.x)*.5,.08,.92);a.y=clamp((1-anchor.y)*.5,.08,.84);a.place=false
+     }
+     const x=a.x*w,y=a.y*h,sz=clamp(unit*.019,6,17);
+     ctx.save();ctx.lineWidth=max(1,sz*.16);ctx.lineJoin='round';ctx.strokeStyle='#cc7219';
+     const f=1-(1-t)**2;
+     for(let j=0;j<7;j++){
+       const an=j*2.399+a.n,rad=sz*(1+(3.08+(j%3)*1.47)*f);
+       ctx.globalAlpha=clamp(1.36-t*1.53);
+       ctx.fillStyle=j%3?'#ffdd4d':'#ffffcd';
+       goldStar(x+cos(an)*rad,y+sin(an)*rad+sz*t*t,sz*(.94-.14*(j%3))*(1-t*.78),an+.57*t)
+     }
+     const u=smooth(t*1.26);
+     if(u<1){
+       const cx=mix(x,a.tx*w,u)-sin(PI*u)*.085*unit,cy=mix(y,a.ty*h,u)-sin(PI*u)*.071*unit;
+       const dim=clamp(a.size*.6,7,22)*(1-.39*u);
+       ctx.globalAlpha=1;ctx.fillStyle='#ffbc24';ctx.strokeStyle='#aa5d23';ctx.lineWidth=dim*.19;
+       ctx.beginPath();ctx.arc(cx,cy,dim,0,TAU);ctx.fill();ctx.stroke();
+       ctx.fillStyle='#fff8b2';ctx.strokeStyle='#ffdf62';ctx.lineWidth=.13*dim;
+       goldStar(cx,cy,dim*.78,-PI/2+u*2.4,5)
+     }
+     ctx.restore()
+   }
+ }
  function event(k,data){
+   if(k==='credit'&&data.reason==='air'){if(data.effect==='stars')collectFX(data);return}
+   if(k==='return'||k==='hover'||k==='end'||k==='menu'||k==='begin'||k==='land')for(const a of sparks)a.live=false;
    if(k==='credit'||k==='skim'){
      if(k==='credit'){flash=.83;color='255,207,49'}
      for(let j=0;j<(k==='credit'?18:9);j++){
@@ -6469,7 +7496,7 @@ function makeVFX(view,sim){
         ctx.lineWidth=(1.5+(j%3)*.8)*(1-f*.86);ctx.strokeStyle=j%3?'#fff4a0':'#6bfaff';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+side*u*(.049+.12*f),y+u*.026);ctx.stroke()
       }ctx.restore()
    }
-   guides(w,h);dashWind(w,h,t,s.drive.burn?.54:s.drive.wind);streaks(w,h);touch(w,h);paintPursuit(s,ctx,w,h,view);
+   guides(w,h);dashWind(w,h,t,s.drive.burn?.54:s.drive.wind);streaks(w,h);touch(w,h);paintPursuit(s,ctx,w,h,view);paintAir(w,h);
    if(s.phase==='road'&&t-puffTime>(b>.3?.039:s.menu?.326:.219)){
      puffTime=t;
      let pos=engine.getWorldPosition(V());
@@ -6498,7 +7525,7 @@ function gameView(renderer){
  chassis.add(moto.root);moto.spring.add(girl.root);
  const dark=group(scene,'Shadow');shadow(dark,0,0,1.344,3.165,.43);shadow(dark,.467,-.14,2.21,3.28,.26,.016);shadow(dark,0,.74,.55,1.14,.5,.019);shadow(dark,0,-.79,.538,.836,.52,.019);
  runner.traverse(o=>{if(o.isMesh&&o.name!=='ink')o.layers.enable(1)});
- const skyRide=flightView(scene,moto,girl);
+ const skyRide=flightView(scene,moto,girl),airTrail=makeAirTrail(scene,skyRide);
  const sunlight=localShadows(renderer,scene);let sunArgs=[0,1,0];
  const offset=V(),camAt=V(),pos=V();
  let width,height,ratio,baseRatio=1,minScale=.685,scale=1,samples=0,accum=0,smoothCount=0,down=0;
@@ -6569,6 +7596,7 @@ function gameView(renderer){
    skyRide.camera(state,camera,camAt,info,portrait,ratio);
    camera.lookAt(camAt);
    camera.setViewOffset(width,height,width*(portrait?-.018:-.166)*menu,height*(portrait?(.034*menu+.019*(1-menu)):0),width,height);camera.updateProjectionMatrix();
+   airTrail.frame(state,camera);
    light.value.set(-.63,.91,mix(.59,-.69,menu)).normalize();
    weather.value=t;
    updateDayRoute(view,state);
@@ -6585,7 +7613,7 @@ function gameView(renderer){
      scene.add(girl.root)
    }
  }
- const view={scene,camera,renderer,runner,equip,get look(){return wear},shadowNode:dark,moto,girl,skyRide,world,resize,adjust,frame,draw(){
+ const view={scene,camera,renderer,runner,equip,get look(){return wear},shadowNode:dark,moto,girl,skyRide,airTrail,world,resize,adjust,frame,draw(){
   sunlight(...sunArgs);renderer.render(scene,camera);view.hunter?.mirror(width,height)
  }};
  return view
@@ -7043,7 +8071,9 @@ function simulator(view,events=()=>{}){
    for(let k in keys)delete keys[k];
    s.drive?.release();s.drive?.cancelTap();s.target=undefined;s.brakePulse=0;s.earlyJump=s.earlyBoost=s.earlyRelease=false;buffer=0
  }
+ function clearAir(){s.airRow=null;view.airTrail?.clear()}
  function clear(){
+   clearAir();
    clearInput();for(const a of obs)if(a.actor)releaseObj(a);obs.length=0;
    traffic?.clear();carry=0;worldSignals.pulse=0
  }
@@ -7051,7 +8081,7 @@ function simulator(view,events=()=>{}){
    clear();gen++;
    Object.assign(s,{mode,cityRun,hunt:null,brakePulse:0,pursuits:0,spotted:0,alarmed:0,outpaced:0,caught:0,evades:0,menu:mode==='ride'?0:1,d,x:0,camX:0,jump:0,air:0,pitch:0,shock:0,lean:0,mood:'idle',moodLeft:0,
      boost:0,distance:0,points:0,speed:mode==='menu'?7.67:VBASE,life:Tune.lives,vx:0,cool:0,iframes:0,slip:0,clock:0,launch:0,start:d,
-     stun:0,score:0,pickups:0,leaps:0,streak:0,bonus:0,roadTime:0,phase:'road',kit:typeof rideProfile!=='undefined'?rideProfile.loadout():{},duel:null,wins:0,losses:0,coins:0,roadCoins:0,firstSuit:false,duelStarts:0,combo:0,lastSkim:-99,mult:1,skimScore:0,tokenAt:0,coinSeen:0,token:null,flightScore:0,
+     stun:0,score:0,pickups:0,leaps:0,streak:0,bonus:0,roadTime:0,phase:'road',kit:typeof rideProfile!=='undefined'?rideProfile.loadout():{},duel:null,wins:0,losses:0,coins:0,roadCoins:0,airCoins:0,airRow:null,firstSuit:false,duelStarts:0,combo:0,lastSkim:-99,mult:1,skimScore:0,tokenAt:0,coinSeen:0,token:null,flightScore:0,
      shield:false,flowerGuard:0,followX:0,followVX:0,followTarget:0,followLean:0,mechaX:0,exitTime:0,alt:0,rise:0,dash:0,dashMetres:0,lastClose:-100,meals:0,hearts:0,race:null,convoys:0,couriers:0,nearMiss:0,lines:0,broken:0,healAt:0,collection:0,
      flights:0,landed:0,vans:0,dragons:0,dodged:0,escaped:0,reserved:null,noSpawn:0,launchX:0,carryJump:0,bank:0,forceHover:false,warning:null,chase:null,beast:null,
      roadsChecked:0,blocked:0,removed:0,guardAt:0,pickAt:0,impactCount:0,seed,session:gen,activeAt:0});
@@ -7078,13 +8108,27 @@ function simulator(view,events=()=>{}){
    if(s.mood===mood&&s.moodLeft>.38)return;
    previous=s.t;s.mood=mood;s.moodLeft=.91;events('react',mood)
  }
- function bank(reason){
-   if(!s.cityRun||s.mode!=='ride'||!['road','race','child','grandma','pig','cell'].includes(reason))return;
-   const n=reason==='road'?1:questPay[reason]||3;if(questPay[reason])s.jobCoins+=n;
-   s.coins+=n;if(n===1)s.roadCoins++;
-   const receipt=typeof rideProfile!=='undefined'?rideProfile.award(reason):{value:n,reason,first:false};
+ function bank(reason,coin){
+   if(!s.cityRun||s.mode!=='ride'||!['road','race','child','grandma','pig','cell','air'].includes(reason))return;
+   const air=reason==='air',row=s.airRow,c=AirCoinConfig;
+   if(air){
+     if(!row||s.phase!==c.spawnPhase||!coin||row.coins[coin.index]!==coin||coin.status!=='attract'||row.taken>=row.count)return;
+     coin.status='pending';coin.at=s.t
+   }
+   const n=air?c.value:reason==='road'?1:questPay[reason]||3;
+   const receipt=typeof rideProfile!=='undefined'?rideProfile.award(reason,n):{value:n,reason,first:false};
+   if(!receipt){if(air)coin.status='failed';return}
+   s.coins+=receipt.value;
    if(receipt.first)s.firstSuit=true;
-   events('credit',receipt)
+   if(air){
+     coin.status='taken';row.taken++;s.airCoins+=receipt.value;
+     events('credit',{...receipt,id:coin.id,batch:row.batch,count:row.count,taken:row.taken,perfect:row.taken===row.count,
+       x:s.x,d:s.d+c.nose,y:row.height-road(s.d).y,type:c.type,effect:c.effect,sound:c.sound})
+   }else{
+     if(reason==='road')s.roadCoins+=receipt.value;
+     else if(questPay[reason])s.jobCoins+=receipt.value;
+     events('credit',receipt)
+   }
  }
  function reward(n,label){
    const value=Math.round(n*(s.mult||1));s.bonus+=value;
@@ -7093,6 +8137,7 @@ function simulator(view,events=()=>{}){
  }
  function onDrive({type,at}){
    s.phase=s.drive.phase;
+   if(s.airRow&&s.phase!==AirCoinConfig.spawnPhase)clearAir();
    switch(type){
      case 'yellow':react('smirk');break;
      case 'scissors':react('proud',true);break;
@@ -7194,7 +8239,7 @@ function simulator(view,events=()=>{}){
        if(s.reserved)s.noSpawn=s.reserved.through
      }
    }
-   const weighted=D.tick(dt,!!s.reserved);
+   const oldX=s.x,oldD=s.d,weighted=D.tick(dt,!!s.reserved);
    s.iframes=max(D.protectedLeft,s.flowerGuard);
    const brake=D.braking&&roadTick;
    let travel=weighted*VBASE;if(brake)travel=dt*Tune.brake/3.6;
@@ -7203,6 +8248,8 @@ function simulator(view,events=()=>{}){
    s.boost=damp(s.boost,roadTick&&!brake?D.throttle:0,19,dt);s.dash=roadTick?0:D.wind;
    move(dt);
    s.d+=travel;s.distance+=travel;tickForks(s,events);D.distance(s.distance);
+   if(!wasFlight&&s.phase==='flight')beginAirRow(s);
+   else if(s.airRow)advanceAirRow(s,oldX,oldD,dt,bank);
    if(s.t-s.lastSkim>3.25)s.combo=0;
    s.mult=1+(s.cityRun?min(12,Math.floor(s.distance/1000))*.25:min(5,Math.floor(s.distance/2400))*.1);
    const gain=travel*s.mult*(wasFlight?2:roadTick&&D.burn?1.9:wasBoost&&!brake?Tune.scoreBoost:1);
@@ -7396,6 +8443,7 @@ function setup(){
    requestAnimationFrame(advance);
    const dt=Math.max(0,(now-prev)*.001);prev=now;
    if(document.hidden||window.__hold)return;
+   if(hud.layout.active){hud.layout.render();wasStopped=false;return}
    if(hud.shop.opened){hud.shop.render(now);return}
    if(s.mode==='pause'||s.mode==='end'){
      if(wasStopped&&cacheW===innerWidth&&cachedD===s.d)return;

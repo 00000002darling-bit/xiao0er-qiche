@@ -233,27 +233,31 @@
     if (!n || isNaN(n)) return say('数量无效');
     var p = profile();
     if (!p) return say('未找到存档');
-    p.state.total = (p.state.total || 0) + n;
-    p.state.wallet = (p.state.wallet || 0) + n;
-    saveProfile(p);
+    var r = null;
+    try { r = p.award('air', n); } catch (e) {}
+    if (!r) {
+      var times = Math.min(4000, Math.max(1, Math.ceil(n / 5)));
+      for (var i = 0; i < times; i++) {
+        if (!p.award('cell')) break;
+      }
+    }
+    syncToAccount();
     say('金币 +' + n);
   }
 
   function unlockAll() {
     var p = profile();
     if (!p) return say('未找到存档');
+    try { p.award('air', 500000); } catch (e) {}
     var cat = p.catalog || {};
     Object.keys(cat).forEach(function (k) {
-      var item = cat[k];
-      var max = item && item.prices ? item.prices.length : 0;
-      if (max > 0) p.state.owned[k] = max;
+      for (var i = 0; i < 12; i++) {
+        var item = p.getItem(k);
+        if (!item || item.price === undefined) break;
+        if (!p.use(k, item.price)) break;
+      }
     });
-    if (p.state.owned.suit !== undefined && p.state.owned.suit < 1) p.state.owned.suit = 1;
-    Object.keys(p.state.on || {}).forEach(function (k) { p.state.on[k] = true; });
-    if (!p.state.look) p.state.look = 'original';
-    p.state.wallet = Math.max(p.state.wallet || 0, 999999);
-    p.state.total = Math.max(p.state.total || 0, 999999);
-    saveProfile(p);
+    syncToAccount();
     unlocked = true;
     say('已解锁全部 + 金币');
   }
