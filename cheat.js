@@ -5,6 +5,7 @@
   var ACCOUNTS = 'x0e_accounts';
   var GARAGE = 'ch02ride_garage_1';
   var SETTINGS = 'ch02ride_v01';
+  var LAYOUT = 'ch02ride_layout_1';
 
   var speeds = [1, 1.5, 2, 3];
   var speedIndex = 0;
@@ -143,12 +144,14 @@
         all.accounts[name] = {
           created: Date.now(),
           garage: localStorage.getItem(GARAGE) || '',
-          v01: localStorage.getItem(SETTINGS) || ''
+          v01: localStorage.getItem(SETTINGS) || '',
+          layout: localStorage.getItem(LAYOUT) || ''
         };
       } else {
         var acc = all.accounts[name];
         if (acc.garage) localStorage.setItem(GARAGE, acc.garage);
         if (acc.v01) localStorage.setItem(SETTINGS, acc.v01);
+        if (acc.layout) localStorage.setItem(LAYOUT, acc.layout);
       }
       all.current = name;
       writeAccounts(all);
@@ -161,8 +164,10 @@
     if (!acc) return;
     var g = localStorage.getItem(GARAGE);
     var v = localStorage.getItem(SETTINGS);
+    var l = localStorage.getItem(LAYOUT);
     if (acc.garage && acc.garage !== g) localStorage.setItem(GARAGE, acc.garage);
     if (acc.v01 && acc.v01 !== v) localStorage.setItem(SETTINGS, acc.v01);
+    if (acc.layout && acc.layout !== l) localStorage.setItem(LAYOUT, acc.layout);
   }
 
   function syncToAccount() {
@@ -171,9 +176,11 @@
     var acc = all.accounts[all.current];
     var g = localStorage.getItem(GARAGE) || '';
     var v = localStorage.getItem(SETTINGS) || '';
-    if (acc.garage !== g || acc.v01 !== v) {
+    var l = localStorage.getItem(LAYOUT) || '';
+    if (acc.garage !== g || acc.v01 !== v || acc.layout !== l) {
       acc.garage = g;
       acc.v01 = v;
+      acc.layout = l;
       writeAccounts(all);
     }
   }
