@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#ffc4cc"><meta name="application-version" content="0.6.3"><title>小零二骑车历险记 · 飞行与操作优化版</title>
+<meta name="theme-color" content="#ffc4cc"><meta name="application-version" content="0.6.4"><title>小零二骑车历险记 · 原作披风大衣与军帽测试版</title>
 <style>*{touch-action:none;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 :root{--ink:#402b40;--wine:#71374c;--pink:#f65b80;--cream:#fff6e7;--safeL:max(2.5vmin,env(safe-area-inset-left));--safeT:max(2.5vmin,env(safe-area-inset-top));--safeB:max(3vmin,env(safe-area-inset-bottom));--safeR:max(2.5vmin,env(safe-area-inset-right))}
 html,body{height:100%;margin:0;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 44% 35%,#fff8f6,#dedce8);overscroll-behavior:none}
@@ -298,7 +298,8 @@ input{width:59%;accent-color:#ee567a}#musicFile{display:none}.fileName,.hint{tex
 #garage{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(125deg,#251e36ac,#332033c7);z-index:22;padding:var(--safeT) var(--safeR) var(--safeB) var(--safeL)}
 .pit{background:#fffaf3;border-radius:1.57em;padding:.88em;width:min(100%,66em);height:min(100%,39em);min-height:0;display:flex;flex-direction:column;font-size:clamp(13px,min(2.4vh,1.67vw),24px);box-shadow:0 0 0 .19em #583246,0 .58em 0 .18em #45263d,0 2em 4em #26152955;overflow:hidden}
 .pitTop{display:flex;align-items:center;gap:.94em;padding:0 .42em .81em}
-.pitTop strong{font-size:1.46em;letter-spacing:.055em}
+.pitTop strong{font-size:1.46em;letter-spacing:.055em;white-space:nowrap}
+#pitBack{flex:none}
 .plate02{background:#ea4764;border:2px solid #a52243;border-radius:.47em;color:#fff;padding:.19em .49em;font:italic 1000 1.07em Arial;transform:skewX(-8deg)}
 .balance{display:inline-flex;margin-left:auto;background:#442e45;color:#ffdf71;gap:.65em;align-items:center;padding:.34em 1.03em .36em .57em;border-radius:3em;font-weight:900}
 .balance b{font:italic 900 1.29em/1 Arial}
@@ -314,12 +315,20 @@ input{width:59%;accent-color:#ee567a}#musicFile{display:none}.fileName,.hint{tex
 #garage[data-type=bike] .previewTag{color:#346175}
 .plinth{position:absolute;top:78.6%;height:11.6%;width:57%;left:21.5%;background:radial-gradient(ellipse at center,#97696469,transparent 57%),#fff7ecdc;border:.16em solid #fff;border-radius:100%;box-shadow:0 .33em 0 0 #d8adb2,0 .59em .95em #cd8f8045}
 #garage[data-type=bike] .plinth{width:87%;left:6.5%;top:72%;height:16%;box-shadow:0 .32em 0 0 #a0c7d3,0 .59em .95em #708c9d45}
+#tryAccessory{position:absolute;right:.9em;top:.8em;padding:.6em .91em;border-radius:2em;background:#fffcf1ed;box-shadow:0 .14em .1em #73364929;color:#783b50;font-size:.91em;font-weight:900}
+#tryAccessory[hidden]{display:none}
+#tryAccessory[aria-pressed=true]{background:#56334a;color:#fff7e8}
+[data-goods=whiteCap] .pict,[data-goods=dressCoat] .pict{background:#f9f0d9;color:#524662}
+#garage[data-type=look] .product{padding-block:.345em;gap:.53em}
+#garage[data-type=look] #goods{gap:.37em}
+[data-goods=shades] .pict{background:#373347;color:#ffdde9}
+#garage[data-type=accessory] .prodName small{white-space:nowrap}
 .angles{position:absolute;left:50%;transform:translateX(-50%);bottom:2.8%;font-size:.86em;display:flex;gap:.52em;white-space:nowrap}
 .angles button{padding:.43em 1.14em;background:#fffaf2cd;border-radius:2em;font-weight:800;color:#734955}
 .angles .chosen{background:#49344b;color:#fff9e9}
 .purchases{min-height:0;min-width:0;display:flex;flex-direction:column;gap:.78em}
-.category{display:grid;grid-template-columns:1fr 1fr;background:#f4e8e3;padding:.25em;border-radius:.94em;gap:.18em}
-.category button{display:flex;align-items:center;gap:.41em;font-size:1.04em;border-radius:.64em;color:#7c5563;height:2.61em;background:transparent}
+.category{display:grid;grid-template-columns:1fr 1fr 1.36fr;background:#f4e8e3;padding:.25em;border-radius:.94em;gap:.18em}
+.category button{display:flex;min-width:0;white-space:nowrap;padding:0 .14em;align-items:center;gap:.41em;font-size:1.04em;border-radius:.64em;color:#7c5563;height:2.61em;background:transparent}
 .category .chosen{background:#4d3249;color:#fff6e8;box-shadow:0 .15em .28em #522a4a40}
 .partGlyph{display:block;width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:2.37;stroke-linejoin:round;stroke-linecap:round}
 #goods,#goods *{touch-action:pan-y}
@@ -355,6 +364,9 @@ input{width:59%;accent-color:#ee567a}#musicFile{display:none}.fileName,.hint{tex
 @media(max-aspect-ratio:1/1){
  .pit{font-size:clamp(12px,min(3.76vw,1.88svh),22px);max-height:100%;height:100%;width:100%;padding:.72em}
  .pitTop{gap:.61em}.pitTop strong{font-size:1.31em}
+ .longBalance .plate02{display:none}
+ .longBalance .balance{font-size:.86em;gap:.35em;padding-inline:.55em}
+ .longBalance .balance b{font-size:1.07em}
  .bay{grid-template-columns:1fr;grid-template-rows:38% 1fr;gap:.67em}
  .angles{bottom:2.4%}.angles button{padding:.4em 1.01em}
  .previewTag{font-size:.79em;top:.85em;left:.86em}
@@ -1003,149 +1015,195 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 // logic/garage.js
 
 // 存档分开保存，不覆盖旧版音量、最高分或画质。账本包含余额、解锁和装备。
-// v0.6.3 延用两个原始键。启动只读，首次改动前保存旧字节，单次 setItem 是提交点。
+// v0.6.4 沿用原存储键，分键备份，不触碰历史备份。启动只读，首次改动前保存旧字节，单次 setItem 是提交点。
 // 只合并实际改动的字段。未知属性、旧记录和嵌套扩展不经过白名单裁剪。
-function rideRecord(storage,key,validate=()=>true){
- const obj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
- const backup=key+'.before_063';
- function load(){
-   const text=storage.getItem(key)??null;
-   const value=text===null?{}:JSON.parse(text);
-   if(!obj(value)||!validate(value))throw Error('存档内容异常');
-   return {text,value}
- }
- function write(source,value){
-   const text=JSON.stringify(value),old=source.text;
-   const here=storage.getItem(key)??null;
-   if(here!==text){
-     if(here!==old)throw Error('存档已在别处更新');
-     if(old!==null&&storage.getItem(backup)==null){
-       storage.setItem(backup,old);
-       if(storage.getItem(backup)!==old)throw Error('备份失败')
-     }
-     storage.setItem(key,text)
-   }
-   const result=load();
-   if(result.text!==text)throw Error('存档未能校验');
-   return result
- }
- return {load,write,backup}
+function rideRecord(storage, key, validate = () => true) {
+  const obj = o => o !== null && typeof o === 'object' && !Array.isArray(o);
+  const backup = key + '.before_064';
+  function load() {
+    const text = storage.getItem(key) ?? null;
+    const value = text === null ? {} : JSON.parse(text);
+    // 新玩家没有旧记录，首次保存由调用方提供带版本号的默认结构。
+    if (text !== null && (!obj(value) || !validate(value))) throw Error('存档内容异常');
+    return { text, value }
+  }
+  function write(source, value) {
+    const text = JSON.stringify(value), old = source.text;
+    const here = storage.getItem(key) ?? null;
+    if (here !== text) {
+      if (here !== old) throw Error('存档已在别处更新');
+      if (old !== null && storage.getItem(backup) == null) {
+        storage.setItem(backup, old);
+        if (storage.getItem(backup) !== old) throw Error('备份失败')
+      }
+      storage.setItem(key, text)
+    }
+    const result = load();
+    if (result.text !== text) throw Error('存档未能校验');
+    return result
+  }
+  return { load, write, backup }
 }
-(function(root){
- const db='ch02ride_garage_1',cap=Number.MAX_SAFE_INTEGER;
- const currencies={road:1,race:3,child:3,grandma:3,pig:4,cell:5};
- const isMap=v=>v&&typeof v==='object'&&!Array.isArray(v);
- const valid=o=>['total','wallet','wins','picked','airPicked','revision'].every(k=>o[k]===undefined||Number.isSafeInteger(o[k])&&o[k]>=0)
-   &&['owned','on'].every(k=>o[k]===undefined||isMap(o[k]));
- const catalog={
-  original:{name:'红色制服',kind:'look',prices:[]},
-  suit:{name:'鹤望兰驾驶服',kind:'look',prices:[]},
-  white:{name:'白色驾驶服',kind:'look',prices:[20]},
-  school:{name:'青春校服',kind:'look',prices:[10]},
-  engine:{name:'疾风引擎',kind:'part',prices:[1,3,6]},
-  chassis:{name:'轻量底盘',kind:'part',prices:[1,3,5]},
-  tank:{name:'双瓶氮气',kind:'part',prices:[2,4,7]},
-  neon:{name:'鬼火底灯',kind:'style',prices:[3]},
-  sound:{name:'车载电台',kind:'style',prices:[4]},
-  color:{name:'车身改色',kind:'style',prices:[3]}
- };
- const count=n=>Number.isSafeInteger(n)?Math.min(cap,Math.max(0,n)):0;
- function normalize(o={}){
-   if(!o||typeof o!=='object')o={};
-   const total=Math.max(count(o.total),count(o.wallet));
-   const a={...o,v:o.v??1,total,wallet:count(o.wallet),wins:count(o.wins),picked:count(o.picked),airPicked:count(o.airPicked),look:'original',
-     owned:{...o.owned,original:1,suit:total>=1||o.owned?.suit?1:0},on:{...o.on},revision:count(o.revision)};
-   for(const [key,item] of Object.entries(catalog)){
-     if(item.prices.length)a.owned[key]=Math.min(o.owned?.[key]===true?1:count(o.owned?.[key]),item.prices.length);
-     if(item.kind==='style')a.on[key]=!!(a.owned[key]&&o.on?.[key])
-   }
-   if(Object.prototype.hasOwnProperty.call(catalog,o.look)&&catalog[o.look].kind==='look'&&a.owned[o.look])a.look=o.look;
-   a.paint=['mint','indigo','mango','sakura','night'].includes(o.paint)?o.paint:'mint';a.station=['dj','peach','night'].includes(o.station)?o.station:'dj';
-   return a
- }
- function createProfile(storage){
-  const record=rideRecord(storage,db,valid);
-  let state=normalize(),source=null,pending=null,issue='',locked=false;
-  function sync(){
-    if(pending){flush();return state}
-    try{
-      const current=record.load();
-      if(source?.text!=null&&current.text===null)throw Error('旧档不可用');
-      if(!source||source.text!==current.text){source=current;state=normalize(current.value)}
-      issue='';locked=false
-    }catch{
-      locked=true;issue='存档读取异常，已保护原档，暂停写入'
+(function (root) {
+  const db = 'ch02ride_garage_1', cap = Number.MAX_SAFE_INTEGER;
+  const currencies = { road: 1, race: 3, child: 3, grandma: 3, pig: 4, cell: 5 };
+  const isMap = v => v && typeof v === 'object' && !Array.isArray(v);
+  const slots = Object.freeze(['head', 'eyewear', 'other']);
+  const owns = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const valid = o => ['total', 'wallet', 'wins', 'picked', 'airPicked', 'revision'].every(k => o[k] === undefined || Number.isSafeInteger(o[k]) && o[k] >= 0)
+    && ['owned', 'on', 'accessories'].every(k => o[k] === undefined || isMap(o[k]))
+    && slots.every(k => o.accessories?.[k] == null || typeof o.accessories[k] === 'string')
+    && Object.keys(catalog).every(k => (catalog[k].kind !== 'accessory' && k !== 'dressCoat') || o.owned?.[k] === undefined ||
+      typeof o.owned[k] === 'boolean' || o.owned[k] === 0 || o.owned[k] === 1);
+  const catalog = {
+    original: { name: '红色制服', kind: 'look', prices: [] },
+    suit: { name: '鹤望兰驾驶服', kind: 'look', prices: [] },
+    white: { name: '白色驾驶服', kind: 'look', prices: [20] },
+    school: { name: '青春校服', kind: 'look', prices: [10] },
+    // 以商品键作永久 ID。造型由 src/accessories.js 中的同名工厂提供。
+    shades: {
+      name: '黑色墨镜', kind: 'accessory', slot: 'eyewear', prices: [10], unlocked: () => true,
+      mount: 'eyewear', model: 'blackShades', position: [0, .25, .495], rotation: [0, 0, 0], scale: [1, 1, 1],
+      hiddenWith: [], preview: { label: '眼镜', note: '黑框配深色镜片，骑车也要酷一点。只改变外观。' }
+    },
+    engine: { name: '疾风引擎', kind: 'part', prices: [1, 3, 6] },
+    chassis: { name: '轻量底盘', kind: 'part', prices: [1, 3, 5] },
+    tank: { name: '双瓶氮气', kind: 'part', prices: [2, 4, 7] },
+    neon: { name: '鬼火底灯', kind: 'style', prices: [3] },
+    sound: { name: '车载电台', kind: 'style', prices: [4] },
+    color: { name: '车身改色', kind: 'style', prices: [3] },
+    // 第二阶段测试价格，待确认。正式定价只改这里，保留商品 ID 和已购权益。
+    dressCoat: { name: '原作披风大衣', kind: 'look', prices: [100], trialPrice: false },
+    whiteCap: {
+      name: '原作白色军帽', kind: 'accessory', slot: 'head', prices: [20], trialPrice: false, unlocked: () => true,
+      mount: 'head', model: 'whiteCap', position: [0, 0, 0], rotation: [0, 0, 0], scale: [1, 1, 1],
+      hidesHeadband: true, hiddenWith: [], preview: { label: '头饰', note: '戴上时收起双角和发箍，可与墨镜一起佩戴。' }
     }
-    return state
+  };
+  function compatible(key, look) {
+    return owns(catalog, key) && catalog[key].kind === 'accessory' && !catalog[key].hiddenWith?.includes(look)
   }
-  sync();
-  function flush(){
-    if(!pending)return !locked;
-    try{
-      source=record.write(source,pending);pending=null;state=normalize(source.value);
-      issue='';locked=false;return true
-    }catch{
-      issue='尚未保存，请检查存储空间后暂停重试';return false
+  const count = n => Number.isSafeInteger(n) ? Math.min(cap, Math.max(0, n)) : 0;
+  function normalize(o = {}) {
+    if (!o || typeof o !== 'object') o = {};
+    const total = Math.max(count(o.total), count(o.wallet));
+    const a = {
+      ...o, v: o.v ?? 1, total, wallet: count(o.wallet), wins: count(o.wins), picked: count(o.picked), airPicked: count(o.airPicked), look: 'original',
+      owned: { ...o.owned, original: 1, suit: total >= 1 || o.owned?.suit ? 1 : 0 }, on: { ...o.on }, accessories: { ...o.accessories }, revision: count(o.revision)
+    };
+    for (const [key, item] of Object.entries(catalog)) {
+      if (item.prices.length) a.owned[key] = Math.min(o.owned?.[key] === true ? 1 : count(o.owned?.[key]), item.prices.length);
+      if (item.kind === 'style') a.on[key] = !!(a.owned[key] && o.on?.[key])
     }
+    for (const slot of slots) {
+      const key = o.accessories?.[slot];
+      a.accessories[slot] = typeof key === 'string' && owns(catalog, key) && catalog[key].kind === 'accessory' &&
+        catalog[key].slot === slot && a.owned[key] ? key : null
+    }
+    if (Object.prototype.hasOwnProperty.call(catalog, o.look) && catalog[o.look].kind === 'look' && a.owned[o.look]) a.look = o.look;
+    a.paint = ['mint', 'indigo', 'mango', 'sakura', 'night'].includes(o.paint) ? o.paint : 'mint'; a.station = ['dj', 'peach', 'night'].includes(o.station) ? o.station : 'dj';
+    return a
   }
-  function commit(next,reward=false){
-    if(locked||!source)return false;
-    // 未变化的字段原样留存，包括历史扩展的外观和设置。失败时奖励在本局暂存，消费必须成功落盘。
-    const a=normalize(next),data=pending||source.value;
-    const value=source.text===null&&!pending?{...a}:{...data};
-    for(const k of ['total','wallet','wins','picked','airPicked','look','paint','station']){
-      if(a[k]!==state[k])value[k]=a[k]
+  function createProfile(storage) {
+    const record = rideRecord(storage, db, valid);
+    let state = normalize(), source = null, pending = null, issue = '', locked = false;
+    function sync() {
+      if (pending) { flush(); return state }
+      try {
+        const current = record.load();
+        if (source?.text != null && current.text === null) throw Error('旧档不可用');
+        if (!source || source.text !== current.text) { source = current; state = normalize(current.value) }
+        issue = ''; locked = false
+      } catch {
+        locked = true; issue = '存档读取异常，已保护原档，暂停写入'
+      }
+      return state
     }
-    for(const k of ['owned','on']){
-      for(const name of Object.keys(catalog)){
-        if(a[k][name]!==state[k][name])value[k]={...value[k],[name]:a[k][name]}
+    sync();
+    function flush() {
+      if (!pending) return !locked;
+      try {
+        source = record.write(source, pending); pending = null; state = normalize(source.value);
+        issue = ''; locked = false; return true
+      } catch {
+        issue = '尚未保存，请检查存储空间后暂停重试'; return false
       }
     }
-    if(!data.owned?.suit&&a.owned.suit&&a.total>state.total&&!state.total)value.owned={...value.owned,suit:1};
-    value.revision=state.revision+1;
-    pending=value;
-    if(flush())return true;
-    if(reward)state=normalize(value);
-    else{pending=null;sync();issue=issue||'此次变更未保存，请重试'}
-    return false
+    function commit(next, reward = false) {
+      if (locked || !source) return false;
+      // 未变化的字段原样留存，包括历史扩展的外观和设置。失败时奖励在本局暂存，消费必须成功落盘。
+      const a = normalize(next), data = pending || source.value;
+      const value = source.text === null && !pending ? { ...a } : { ...data };
+      for (const k of ['total', 'wallet', 'wins', 'picked', 'airPicked', 'look', 'paint', 'station']) {
+        if (a[k] !== state[k]) value[k] = a[k]
+      }
+      for (const k of ['owned', 'on']) {
+        for (const name of Object.keys(catalog)) {
+          if (a[k][name] !== state[k][name]) value[k] = { ...value[k], [name]: a[k][name] }
+        }
+      }
+      // 只改动本次选中的槽。未识别的旧字段、其他槽和暂时隐藏的选择原样保留。
+      for (const slot of slots) if (a.accessories[slot] !== state.accessories[slot]) {
+        value.accessories = { ...value.accessories, [slot]: a.accessories[slot] }
+      }
+      if (!data.owned?.suit && a.owned.suit && a.total > state.total && !state.total) value.owned = { ...value.owned, suit: 1 };
+      value.revision = state.revision + 1;
+      pending = value;
+      if (flush()) return true;
+      if (reward) state = normalize(value);
+      else { pending = null; sync(); issue = issue || '此次变更未保存，请重试' }
+      return false
+    }
+    function award(reason, amount) {
+      const value = reason === 'air' ? amount : Object.prototype.hasOwnProperty.call(currencies, reason) ? currencies[reason] : 0;
+      if (!Number.isSafeInteger(value) || value <= 0) return null;
+      sync();
+      if (locked || state.total + value > cap) return null;
+      const first = !state.total && !state.owned.suit;
+      const next = {
+        ...state, total: state.total + value, wallet: state.wallet + value, wins: state.wins + Number(reason === 'race'),
+        picked: state.picked + Number(reason === 'road'), airPicked: state.airPicked + Number(reason === 'air')
+      };
+      const saved = commit(next, true); return { first, saved, reason, value, balance: state.wallet }
+    }
+    function getItem(key, a = state) {
+      if (!Object.prototype.hasOwnProperty.call(catalog, key)) return;
+      const item = catalog[key], lv = a.owned[key], price = item.prices[lv ?? 0], wear = item.kind === 'look', switchable = item.kind === 'style';
+      const accessory = item.kind === 'accessory';
+      const locked = !lv && (key === 'suit' || !!item.unlocked && !item.unlocked(a));
+      const active = accessory ? a.accessories[item.slot] === key : wear ? a.look === key : switchable ? a.on[key] : lv === item.prices.length;
+      return { ...item, key, lv, price, wear, switchable, accessory, locked, active }
+    }
+    function use(key, expectedPrice, variant) {
+      const next = normalize(sync()), i = getItem(key, next);
+      if (locked || pending || !i || i.locked) return false;
+      // 摘下是显式操作。重发购买、重复点佩戴或旧页面的过期请求不能反向切换。
+      if (i.accessory && variant === 'remove') {
+        if (expectedPrice !== undefined || !i.active) return false;
+        next.accessories[i.slot] = null;
+        return commit(next)
+      }
+      if (i.price !== undefined) {
+        if (expectedPrice !== i.price || next.wallet < i.price) return false;
+        next.wallet -= i.price; next.owned[key]++
+      } else if (expectedPrice !== undefined || (!i.wear && !i.switchable && !i.accessory) || (i.wear || i.accessory) && i.active) return false;
+      if (i.accessory) next.accessories[i.slot] = key;
+      if (i.wear) next.look = key;
+      if (i.switchable) next.on[key] = !i.active;
+      if (variant && ['color', 'sound'].includes(key)) { next[key === 'color' ? 'paint' : 'station'] = variant; next.on[key] = true }
+      return commit(next)
+    }
+    function loadout(a = state) {
+      const accessories = Object.fromEntries(slots.map(slot => [slot, a.accessories[slot]]));
+      return { look: a.look, accessories, paint: a.paint, station: a.station, engine: a.owned.engine, chassis: a.owned.chassis, tank: a.owned.tank, neon: a.on.neon, sound: a.on.sound, color: a.on.color }
+    }
+    return { get state() { return state }, get issue() { return issue }, get dirty() { return !!pending }, get blocked() { return locked }, sync, flush, award, use, getItem, loadout, catalog, slots, compatible }
   }
-  function award(reason,amount){
-    const value=reason==='air'?amount:Object.prototype.hasOwnProperty.call(currencies,reason)?currencies[reason]:0;
-    if(!Number.isSafeInteger(value)||value<=0)return null;
-    sync();
-    if(locked||state.total+value>cap)return null;
-    const first=!state.total&&!state.owned.suit;
-    const next={...state,total:state.total+value,wallet:state.wallet+value,wins:state.wins+Number(reason==='race'),
-      picked:state.picked+Number(reason==='road'),airPicked:state.airPicked+Number(reason==='air')};
-    const saved=commit(next,true);return {first,saved,reason,value,balance:state.wallet}
+  if (typeof module === 'object' && module.exports) module.exports = { createProfile, catalog, db, normalize, rideRecord, slots, compatible };
+  else {
+    let store; try { store = window.localStorage } catch { }
+    root.rideProfile = createProfile(store)
   }
-  function getItem(key,a=state){
-    if(!Object.prototype.hasOwnProperty.call(catalog,key))return;
-    const item=catalog[key],lv=a.owned[key],price=item.prices[lv],wear=item.kind==='look',switchable=item.kind==='style';
-    return {...item,key,lv,price,wear,switchable,locked:key==='suit'&&!lv,active:wear?a.look===key:switchable?a.on[key]:lv===item.prices.length}
-  }
-  function use(key,expectedPrice,variant){
-    const next=normalize(sync()),i=getItem(key,next);
-    if(locked||pending||!i||i.locked)return false;
-    if(i.price!==undefined){
-      if(expectedPrice!==i.price||next.wallet<i.price)return false;
-      next.wallet-=i.price;next.owned[key]++
-    }else if(expectedPrice!==undefined||(!i.wear&&!i.switchable)||i.wear&&i.active)return false;
-    if(i.wear)next.look=key;
-    if(i.switchable)next.on[key]=!i.active;
-    if(variant&&['color','sound'].includes(key)){next[key==='color'?'paint':'station']=variant;next.on[key]=true}
-    return commit(next)
-  }
-  function loadout(a=state){
-    return {look:a.look,paint:a.paint,station:a.station,engine:a.owned.engine,chassis:a.owned.chassis,tank:a.owned.tank,neon:a.on.neon,sound:a.on.sound,color:a.on.color}
-  }
-  return {get state(){return state},get issue(){return issue},get dirty(){return !!pending},get blocked(){return locked},sync,flush,award,use,getItem,loadout,catalog}
- }
- if(typeof module==='object'&&module.exports)module.exports={createProfile,catalog,db,normalize,rideRecord};
- else{
-   let store;try{store=window.localStorage}catch{}
-   root.rideProfile=createProfile(store)
- }
 })(globalThis)
 
 
@@ -1466,6 +1524,10 @@ function schoolSkirt(p,mode){
    }
  }else orb(p,0,fly?-.304:-.248,fly?-.047:0,.349,.034,.211,'#2c3448')
 }
+// 独立服装可按服装 ID 绑定额外活动布料，站姿/骑行分别建一次。
+// 回调仅驱动本套服装的局部关节，不接管饰品或骑手根节点。
+const outfitMotion=new Map();
+
 function outfit(chest,ride,pilot){
  const white=pilot===2,ruby02=white?'#fffdf8':'#bf3540',port02=white?'#f7f4fa':'#741e30',satin02=white?'#ce3342':'#fff1cc';
  const torso=group(chest,pilot?'Pistil suit':'School jacket'),hem=group(chest,'Costume hem');
@@ -1544,6 +1606,381 @@ function suitLeg(upper,shin,shoe,s,pilot){
  }
 }
 
+
+
+;
+
+// src/greatcoat.js
+// 大衣仍然使用红制服的骨架、肩轴、袖子弯曲缓冲和握把约束。
+const coatPearl='#fff6ec',coatGray='#c8bdc1',coatPiping='#765862',coatDark='#403644';
+function greatcoatSleeve(p,s){
+ const rows=[[0,.038],[.032,.089],[.18,.098],[.39,.094],[.53,.085],[.61,.094],
+   [.68,.09],[.76,.096],[.768,.106],[.971,.108],[.978,.08],[.965,.062]];
+ shell(p,rows,coatPearl,'silk',true,20,2);
+ // 环绕袖筒的双斜边，随原手臂折弯，抬手时同样可读。
+ const band=['#592631','#853240','#853240','#60202e'];
+ node(p,grid(32,3,(u,v)=>{
+   const a=u*TAU,h=.325+.172*(1-abs(sin(a+s*.13)))+.129*v,r=.106-.009*smooth((h-.33)/.111)+.003*smooth((h-.49)/.12);
+   return [sin(a)*r,h,cos(a)*r,band[Math.round(v*3)]]
+ },band[0],true),'silk');
+ shell(p,[[.79,.108],[.795,.111],[.877,.111],[.88,.108]],coatDark,'silk',false,20,1);
+ const buckle=group(p,'Cuff buckle');buckle.rotation.y=-s*.61;
+ softBox(buckle,0,.832,.111,.074,.094,.022,.007,'#b8aeb2','silk',true,12);
+ box(buckle,.008*s,.833,.125,.04,.066,.009,coatDark);
+ orb(buckle,-.019*s,.831,.127,.01,.015,.004,'#ffda86','silk',false,8)
+}
+
+function coatJacket(chest){
+ const p=group(chest,'Dress coat • collar and facings');
+ const pewter='#bcb7bd',edge=coatPiping,cord='#edaa47';
+ for(const s of [-1,1]){
+   // 从前襟经腋下包到后片。起始截面同时用于衣摆，腰部没有单独活动的硬片。
+   const half=(pts,c,line=false)=>patch(p,pts.map(([x,y,z])=>[s*x,y,z]),c,'silk',line);
+   const piping=(pts,c,r=.004)=>sweep(p,pts.map(([x,y,z])=>[s*x,y,z,r]),c,'silk',false,6,1);
+   const jacket=[
+    [.115,.13,.183,.271,.195],[.18,.124,.184,.254,.188],[.301,.128,.184,.26,.193],
+    [.407,.107,.175,.277,.171],[.463,.097,.162,.274,.142],[.491,.104,.135,.238,.101],
+    [.51,.104,.129,.161,.089]
+   ];
+   node(p,grid(22,18,(u,v)=>{
+     const [y,x0,z0,w,d]=interp(jacket,v);
+     const start=Math.asin(x0/w),a=mix(start,PI,u);
+     return [s*w*sin(a),y,cos(a)*mix(z0/cos(start),d,smooth(u*3.4))]
+   },coatPearl,false,s<0),'silk',true);
+   // 深色立领外翻成角，下沿露一线浅灰贴边。
+   half([[.083,.477,.144],[.189,.586,-.058],[.389,.59,-.085],[.489,.481,.035],[.343,.472,.066],[.216,.445,.111]],'#9d929e',true);
+   half([[.094,.479,.151],[.182,.607,-.028],[.358,.602,-.046],[.48,.492,.044],[.324,.521,.081],[.199,.449,.134]],coatDark,true);
+   half([[.104,.46,.151],[.199,.449,.135],[.324,.521,.082],[.221,.493,.135]],'#ede2dc',true);
+   // 翻驳领和双折边。
+   half([[.095,.44,.186],[.245,.385,.17],[.122,.179,.199]],'#fffbef',true);
+   piping([[.108,.417,.192],[.229,.378,.183],[.128,.213,.204]],'#c3adb1',.003);
+   piping([[.121,.179,.197],[.13,.115,.192]],edge);
+   // 灰肩章沿肩峰倾斜。两端金绳从前襟垂回腋下。
+   const tab=group(p,'Epaulette',s*.244,.468,.034);tab.rotation.z=-s*.21;
+   softBox(tab,0,0,0,.185,.042,.159,.017,pewter,'silk',true,18);
+   orb(tab,s*.03,.022,0,.031,.009,.041,'#f1e7dd','silk',false,12);
+   const braid=[[.252,.47,.122],[.251,.388,.169],[.242,.253,.189],[.254,.19,.181],
+     [.286,.163,.157],[.312,.216,.092],[.276,.35,.058]];
+   sweep(p,braid.map(([x,y,z])=>[s*x,y,z,.014]),cord,'silk',true,9,4);
+   orb(p,s*.254,.451,.14,.019,.018,.014,'#ffd775','silk',true,10);
+   // 小翼章和腰部箭形调节扣。
+   half([[.165,.342,.199],[.236,.358,.195],[.21,.331,.203],[.165,.322,.205],[.121,.336,.203],[.103,.359,.204]],'#cc8136');
+   orb(p,s*.168,.342,.206,.016,.026,.008,'#ffca51','silk',true,10);
+   half([[.185,.152,.164],[.261,.152,.095],[.263,.095,.096],[.187,.095,.166]],coatDark,true);
+   half([[.154,.122,.194],[.178,.161,.183],[.221,.153,.151],[.202,.119,.172],[.22,.09,.154],[.174,.087,.184]],'#b3aeb4',true);
+   half([[.164,.122,.2],[.181,.151,.191],[.194,.14,.187],[.183,.121,.196],[.193,.101,.19],[.183,.097,.191]],'#625c67')
+ }
+ pack(p)
+}
+
+// 控制截面以胸骨为坐标原点。前襟、侧缝、后开衩从同一条腰线向下放量。
+// 坐姿时两片先越过鞍座再垂下，后轮前留出空隙。悬挂姿态逐步收回前襟，尾端随风展开。
+function coatPattern(mode){
+ const seat=mode==='seat',fly=mode==='air';
+ const waist=Array.from({length:9},(_,i)=>{
+   const u=i/8,a0=Math.asin(.13/.271),a=mix(a0,PI,u);
+   return [.271*sin(a),.115,cos(a)*mix(.183/cos(a0),.195,smooth(u*3.4))]
+ });
+ // 最后一列始终在后中心开衩一侧。
+ if(seat)return [waist,
+   [[.169,.124,.256],[.273,.136,.21],[.342,.125,.146],[.343,.079,.023],[.344,.063,-.075],[.31,.059,-.157],[.239,.059,-.228],[.125,.062,-.27],[0,.064,-.29]],
+   [[.233,.098,.344],[.358,.102,.267],[.441,.065,.156],[.451,.024,-.005],[.422,.002,-.132],[.39,.011,-.231],[.338,.026,-.318],[.23,.045,-.356],[.033,.041,-.403]],
+   [[.319,.005,.398],[.44,-.034,.282],[.483,-.085,.126],[.496,-.113,-.058],[.498,-.123,-.234],[.479,-.091,-.377],[.457,-.054,-.491],[.415,-.011,-.555],[.338,.021,-.573]],
+   [[.391,-.155,.354],[.472,-.185,.229],[.521,-.207,.083],[.553,-.249,-.154],[.555,-.22,-.339],[.556,-.134,-.474],[.544,-.055,-.581],[.512,-.024,-.69],[.419,.001,-.731]],
+   [[.407,-.301,.309],[.507,-.317,.176],[.563,-.346,-.042],[.598,-.369,-.235],[.621,-.32,-.414],[.653,-.23,-.584],[.639,-.13,-.698],[.593,-.049,-.811],[.487,-.026,-.873]]
+ ];
+ const field=[waist];
+ for(let j=1;j<=5;j++){
+   const h=j/5,k=smooth(h),x=.13+.133*h,w=.271+.244*h+.023*sin(h*PI),z=.183+.065*h;
+   const slit=.065*smooth((h-.58)/.42);
+   const col=[];
+   for(let i=0;i<=8;i++){
+     const u=i/8,a=mix(Math.asin(x/w),PI-Math.asin(slit/w),u);
+     let X=w*sin(a),Y=.115-.706*h+.018*k*sin(a),Z=cos(a)*mix(z/cos(Math.asin(x/w)),.195+.111*h,smooth(u*3.4));
+     if(fly){
+       const back=smooth(u*1.22);
+       X+=h*(.103*sin(a)+.116*back*smooth((h-.49)/.45));
+       Y+=k*(.025+.189*back);
+       Z+=.076*sin(h*PI)*max(0,cos(a))-(.117+.282*back)*back*h*h-.022*h*back
+     }
+     col.push([X,Y,Z])
+   }
+   field.push(col)
+ }
+ return field
+}
+function makeGreatcoat({chest,ride}){
+ coatJacket(chest);
+ const rows=15,cols=24,stride=cols+1,sideCount=(rows+1)*stride;
+ const band=group(chest,'Half belt');
+ softBox(band,0,0,0,.253,.079,.035,.016,'#a49ba5','silk',true,16);
+ for(const s of [-1,1])orb(band,s*.082,0,-.021,.023,.023,.01,coatDark,'silk',true,12);
+ pack(band);
+ // 只在创建时采样。每帧只插值固定数目的顶点，接缝和里外共用一份运动权重。
+ function pattern(mode){
+   const src=coatPattern(mode),g=grid(cols,rows,(u,v)=>{
+     const vs=src.map(r=>interp(r,u));
+     const [x,y,z]=interp(vs,v);
+     return [max(0,x),y,z]
+   },coatPearl,false,true);
+   const a=g.attributes.position.array,n=g.attributes.normal.array;
+   const p=new Float32Array(a.length*2);p.set(a);
+   for(let k=0;k<a.length;k+=3){
+     p[a.length+k]=max(0,a[k]-.012*n[k]);
+     p[a.length+k+1]=a[k+1]-.012*n[k+1];
+     p[a.length+k+2]=a[k+2]-.012*n[k+2]
+   }
+   g.dispose();return p
+ }
+ const base=pattern(ride?'seat':'standing'),up=ride?pattern('air'):base;
+ const cc=[],uv=[],ii=[],layer=sideCount*2;
+ const off=(i,j)=>i+j*stride;
+ for(let side=0;side<2;side++){
+   const o=side*layer;
+   const quad=(a,b,c,d,rev=false)=>ii.push(...(!!side===rev?[o+a,o+c,o+b,o+a,o+d,o+c]:[o+a,o+b,o+c,o+a,o+c,o+d]));
+   for(let l=0;l<2;l++)for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+     const k=off(i,j)+l*sideCount;
+     const pleat=i===4||i===17?1-.205*smooth((j-3)/11):1;
+     const border=i===0||i===cols||j===rows;
+     const col=l?(j===rows?'#847381':'#514350'):(border?'#a18a94':i===1?'#fffaf3':coatPearl);
+     cc.push(...tint(col,pleat));uv.push(i/cols,j/rows);
+     if(j<rows&&i<cols)quad(k,k+stride,k+stride+1,k+1,!!l);
+     if(l)continue;
+     if(j<rows&&(i===0||i===cols))quad(k,k+sideCount,k+sideCount+stride,k+stride,i===cols);
+     if(i<cols&&(j===0||j===rows))quad(k,k+1,k+sideCount+1,k+sideCount,j===rows)
+   }
+ }
+ const g=geom(new Float32Array(layer*6),uv,cc,ii);
+ const mesh=node(chest,g,'silk',true,'Dress coat • split tails');
+ g.boundingSphere=new T.Sphere(V(0,-.215,-.23),1.14);
+ const a=g.attributes.position;
+ a.setUsage(T.DynamicDrawUsage);g.attributes.normal.setUsage(T.DynamicDrawUsage);
+ const half=base.length;
+ let last=NaN,wind=0,swing=0,bob=0,vel=0;
+ function drape(t,{drive,lean,boost,air,hang}){
+   const gap=t-last,reset=!Number.isFinite(gap)||gap<0||gap>.35;
+   const power=ride?clamp(drive*.61+.34*boost):0,target=clamp(lean,-1,1);
+   const dt=reset?0:min(.09,gap);last=t;
+   if(reset){wind=power;swing=target;bob=air;vel=0}
+   wind=damp(wind,power,6.5,dt);swing=damp(swing,target,7.1,dt);
+   for(let d=dt;d>1e-6;){
+     const h=min(.014,d);
+     vel+=((air-bob)*103-vel*13.6)*h;bob+=vel*h;d-=h
+   }
+   const rebound=clamp(bob-air,-.55,.55);
+   const f=smooth(hang),p=a.array,drift=swing*mix(.046,.071,f);
+   for(let j=0;j<=rows;j++){
+     const v=j/rows,bend=v*v;
+     const pulse=sin(t*4.37-v*3.4);
+     const xShift=(drift+.013*wind*pulse)*bend;
+     const lift=(.091*wind+.048*rebound)*bend;
+     for(let i=0;i<=cols;i++){
+       const u=i/cols,tail=smooth((u-.08)/.69);
+       const wave=.013*wind*sin(t*5.71-v*2.33+u*5.86)*bend;
+       const flare=(.026*wind+.014*rebound)*bend*sin(PI*u);
+       for(let k=off(i,j)*3;k<half;k+=3*sideCount){
+         const x=mix(base[k],up[k],f)+flare;
+         const y=mix(base[k+1],up[k+1],f)+lift*(.23+.77*tail);
+         const z=mix(base[k+2],up[k+2],f)-.064*wind*bend*tail;
+         p[k]=-x+xShift;p[k+1]=y+wave;p[k+2]=z;
+         p[k+half]=x+xShift;p[k+half+1]=y-wave;p[k+half+2]=z
+       }
+     }
+   }
+   a.needsUpdate=true;g.computeVertexNormals();
+   // 双扣背袢在开衩起点上方。坐姿向上提至鞍座前，保留后摆开口。
+   const k=off(cols,ride?3:8)*3;
+   band.position.set((p[k]+p[k+half])*.5,p[k+1]+(ride?.009:0),p[k+2]-.01);
+   band.rotation.x=ride?mix(-.94,-.24,f):-.15
+ }
+ drape(0,{drive:0,lean:0,boost:0,air:0,hang:0});
+ if(ride)return drape;
+ // 独立静态预览无需逐帧计算褶皱。
+ mesh.name='Dress coat • standing tails'
+}
+outfitMotion.set('dressCoat',makeGreatcoat);
+
+
+;
+
+// src/whitecap.js
+// 白色军帽。以现有头骨为原点，用闭合的帽围包住发顶，独立于发箍和角。
+function makeWhiteCap(){
+ const obj=group(null,'Peaked cap');
+ const cream='#fff6ed',fold='#d9cbd1',seam='#775962',peak='#38364e';
+ const phi=u=>(u-.5)*TAU;
+ // 帽围向后略低。帽身向一侧倾斜，外轮廓从收腰翻起到圆角顶面。
+ const base=a=>.745+.031*cos(a)-.011*sin(a);
+ const layers=[
+   [.426,.435,-.014,0,0,'#aa93a0'],
+   [.491,.492,-.012,0,0,'#ad919b'],
+   [.492,.494,-.003,0,0,seam],
+   [.490,.493,.003,0,0,cream],
+   [.478,.477,.080,0,0,cream],
+   [.476,.475,.087,0,0,'#e8d8d4'],
+   [.480,.477,.091,0,0,'#956f76'],
+   [.481,.479,.096,0,0,fold],
+   [.512,.508,.148,.010,.031,cream],
+   [.534,.523,.226,.010,.063,cream],
+   [.531,.518,.247,.008,.070,'#e5d3d3'],
+   [.523,.512,.256,.005,.070,'#96707b'],
+   [.520,.509,.262,.004,.070,cream],
+   [.504,.491,.275,-.002,.069,cream],
+   [.434,.421,.304,-.022,.060,cream],
+   [.279,.269,.332,-.038,.034,cream],
+   [.115,.103,.352,-.053,.010,cream],
+   [0,0,.356,-.063,0,cream]
+ ];
+ function crown(u,v){
+   const a=phi(u),sa=sin(a),ca=cos(a),j=Math.round(v*(layers.length-1));
+   const [w,d,h,x,tilt,tone]=layers[j],b=min(1,w/.425);
+   const tuck=j===8?pow(abs(sin(a+.16)),4):0;
+   // 两侧鬓发的根部比头顶球面稍宽，帽围在太阳穴处放量，再收回帽身。
+   const ease=.047*smooth(1-abs(abs(a)-.91)/.48)*(1-smooth(h/.186));
+   return [x+(w+ease-.012*tuck)*sa,.745+h+b*(base(a)-.745)-tilt*sa-.009*tuck,
+     -.029+(d+ease-.013*tuck)*ca,tuck?blend(tone,fold,tuck):tone]
+ }
+ node(obj,grid(64,layers.length-1,crown,cream,true),'silk',true);
+ // 帽檐用内外两段弧线包边，弧度与帽带同心，两侧收回鬓角。
+ function bill(u,v,t=0){
+   const a=(u-.5)*2.22,k=1-(u*2-1)**2,ease=.062*smooth(1-abs(abs(a)-.91)/.53);
+   const r=.481+ease+(.218*k+.012)*v;
+   return [(.481+ease+.085*k*v)*sin(a),base(a)-.003-(.114*k+.012)*v-.025*k*v*v+t,
+     -.029+r*cos(a)]
+ }
+ const edge=[[0,-.019,peak],[1,-.019,'#20192d'],[1.012,-.014,'#221d31'],[1.012,-.006,'#282338'],
+   [1,.001,'#797696'],[.962,0,peak],[.56,0,'#454560'],[0,0,peak],[0,-.019,peak]];
+ node(obj,grid(40,edge.length-1,(u,v)=>{
+   const [q,h,c]=edge[Math.round(v*(edge.length-1))];return [...bill(u,q,h),c]
+ },peak,false,true),'silk',true);
+ node(obj,grid(2,8,(u,v)=>bill(.362+.048*u-.02*v,.2+.613*v,.0035),'#8585a7'),'silk');
+ for(const s of [-1,1]){
+   const a=1.30*s,w=group(obj,'Band clasp',.492*sin(a),base(a)+.039,-.029+.494*cos(a));
+   w.rotation.y=a;w.rotation.x=-.149;
+   softBox(w,0,0,0,.069,.102,.029,.011,'#373143','silk',true,12);
+   orb(w,0,0,.017,.019,.022,.008,'#d3c6bf','silk',true,12)
+ }
+ // 金属徽章采用四片固定色的切面，不添加环境反射。
+ // 沿帽冠的鼓面走线，留两道短折光，前后倾斜方向跟随同一顶帽子。
+ for(const start of [-1.48,1.66]){
+   node(obj,grid(22,2,(u,v)=>{
+     const a=start+1.59*u,ang=a/TAU+.5;
+     const k=.23+.7*u+v*.156*sin(u*PI),j=10-k*2;
+     const q=Math.floor(j),a0=crown(ang,q/(layers.length-1)),a1=crown(ang,(q+1)/(layers.length-1));
+     return [mix(a0[0],a1[0],j-q)+.003*sin(a),mix(a0[1],a1[1],j-q),
+       mix(a0[2],a1[2],j-q)+.003*cos(a)]
+   },'#d6c4ca',false,true),'silk')
+ }
+ const badge=group(obj,'Gold lozenge',0,base(0)+.041,.46);
+ badge.rotation.x=-.136;
+ const points=[[0,.046,.006],[-.089,0,.004],[0,-.046,.006],[.089,0,.004]];
+ patch(badge,points,'#9c541f','silk',true);
+ for(let j=0;j<4;j++){
+   const inset=([x,y])=>[x*.88,y*.88,.012];
+   patch(badge,[[0,.002,.032],inset(points[j]),inset(points[(j+1)%4])],
+     ['#ffda73','#dd811c','#ffaf24','#ffed98'][j],'unlit',false,0)
+ }
+ return pack(obj)
+}
+
+
+;
+
+// src/accessories.js
+// 造型工厂只返回独立的静态模型。局部原点在双眼之间，+Z 朝前。
+function makeBlackShades(){
+ const glasses=group(null,'Black shades');
+ const black='#191623',edge='#312c43';
+ const front=x=>-.55*x*x;
+ for(const side of [-1,1]){
+   // 左右同形，外眼角稍高，底沿向内收。型面横向弯曲，贴合 Q 版脸颊。
+   const eye=group(glasses,side>0?'Left lens':'Right lens');
+   function contour(t,r,z,c){
+     const a=t*TAU,u=sp(cos(a),.53)*r,v=sp(sin(a),.57)*r;
+     const x=side*(.189+.158*u*(1+.095*v)),y=.098*v+.014*u+.004*u*u;
+     return [x,y,front(x)+z,c]
+   }
+   // 镜框后沿、外壁、前倒角、内沿。与镜片共用轮廓，内外圈形成闭合截面。
+   const rim=[[.847,-.018,black],[.952,-.018,black],[1,-.01,black],
+     [1,.009,black],[.97,.018,edge],[.928,.021,'#292539'],
+     [.841,.021,black],[.796,.013,'#110f1a'],[.796,-.011,black],[.847,-.018,black]];
+   node(eye,grid(48,rim.length-1,(u,v)=>{
+     const [r,z,c]=rim[Math.round(v*(rim.length-1))];
+     return contour(u,r,z,c)
+   },black,true,side<0),'silk');
+   const lensZ=(x,y)=>front(x)+.012-.46*y*y;
+   node(eye,grid(48,8,(u,v)=>{
+     const [x,y]=contour(u,v*.836,0);
+     const c=blend('#211e35','#575370',smooth((.025-y)/.121)*.87);
+     return [x,y,lensZ(x,y),c]
+   },black,true,side>0),'unlit');
+   // 两片镜上的斜光来自同一方向，直接贴着弯曲的镜面生成。
+   function glint(offset,len,width,tone){
+     node(eye,grid(3,10,(u,v)=>{
+       const y=.049-v*len;
+       const x=side*.189+offset-.063*v+(u-.5)*width*(.96-.22*v);
+       return [x,y,lensZ(x,y)+.0015]
+     },tone),'unlit')
+   }
+   glint(-.004,.093,.039,'#8f90b2');
+   glint(.039,.065,.012,'#d4d6e9');
+   const px=side*.189-.085,py=.024;
+   orb(eye,px,py,lensZ(px,py)+.002,.011,.007,.0025,'#fff5e6','unlit',false,10);
+   // 镜腿绕过前侧鬓发，收向耳后。铰链和铆钉位于镜框外沿。
+   const s=side;
+   sweep(eye,[[.329*s,.058,-.059,.013,.018],[.356*s,.061,-.072,.014,.023],
+     [.404*s,.059,-.098,.012,.021],[.456*s,.049,-.133,.011,.019],
+     [.488*s,.04,-.182,.010,.015],[.492*s,.029,-.277,.009,.014],
+     [.473*s,.017,-.375,.009,.012],[.465*s,-.03,-.418,.007,.01],
+     [.464*s,-.053,-.425,.001,.002]],black,'silk',false,10,3,2,.57);
+   orb(eye,.338*s,.06,front(.338)+.021,.011,.006,.004,'#ffdfaf','unlit',false,12);
+ }
+ sweep(glasses,[[-.053,.011,.001,.015,.009],[-.035,.025,.006,.014,.013],
+   [0,.032,.008,.013,.014],[.035,.025,.006,.014,.013],[.053,.011,.001,.015,.009]],
+   black,'silk',false,12,4,0,.73);
+ // 合批仅限于可拆卸墨镜内部，不触碰脸部、头发或红角。
+ return pack(glasses)
+}
+
+const accessoryModels={blackShades:makeBlackShades,whiteCap:makeWhiteCap};
+const accessoryTemplates=new Map();
+function makeAccessoryRig(head,chest,look,riding,headband){
+ const baseHeadbandVisible=headband.visible;
+ const {slots,catalog,compatible}=rideProfile;
+ const mounts={head:group(head,'Headwear'),eyewear:group(head,'Eyewear'),chest:group(chest,'Chest accessory')};
+ const models=new Map(),active=new Map();
+ function instance(key,item){
+   if(!models.has(key)){
+     if(!accessoryTemplates.has(key))accessoryTemplates.set(key,accessoryModels[item.model]());
+     // 预览和赛道各用独立节点，静态几何与材质共享。缓存按单件建立，不组合生成整个人物。
+     const obj=accessoryTemplates.get(key).clone();
+     obj.userData.accessoryId=key;
+     obj.position.fromArray(item.position);
+     obj.rotation.set(...item.rotation);
+     obj.scale.fromArray(item.scale);
+     if(riding)obj.traverse(o=>{if(o.isMesh&&o.name!=='ink')o.layers.enable(1)});
+     models.set(key,obj)
+   }
+   return models.get(key)
+ }
+ function apply(selection={}){
+   for(const slot of slots){
+     const key=selection[slot],item=catalog[key];
+     const show=key&&item?.slot===slot&&compatible(key,look);
+     const old=active.get(slot);
+     if(show&&old?.userData.accessoryId===key)continue;
+     if(old){old.removeFromParent();active.delete(slot)}
+     if(show){
+       const obj=instance(key,item);
+       mounts[item.mount].add(obj);active.set(slot,obj)
+     }
+   }
+   // 只根据此人物真正挂上的头饰控制可见性。试装与赛道实例互相独立。
+   const hat=active.get('head');
+   headband.visible=baseHeadbandVisible&&!(hat&&catalog[hat.userData.accessoryId].hidesHeadband)
+ }
+ return {mounts,apply}
+}
 
 
 ;
@@ -1693,21 +2130,23 @@ function makeHair(head){
    let [x,y,z]=surface(PI+a,t),q=orb(crown,x*1.005,y,z*1.007,.023*scale,.036*scale,.004,'#ffe3e6','unlit',false,14);
    q.rotation.order='YXZ';q.rotation.y=a;q.rotation.x=.31
  }
+ // 发箍、双角及其轮廓共用可逆显隐组。分组后仍使用头部原坐标。
+ const headband=group(head,'Horn headband');
  function band(u,v){
    const s=u*2-1,q=abs(s), notch=.092*max(0,1-abs(q-.635)/.124),x=.439*s;
    const y=.807-.202*q*q-notch*(1-v)+(.112-.089*q**4)*v;
    let z=-.006+sqrt(max(.022,.577**2-x*x-max(0,y-.496)**2))+.008;
    return [x,y,z]
  }
- node(crown,grid(100,6,band,'#fff4f6'),'silk');
- for(let edge of [0,1])node(crown,grid(100,1,(u,v)=>{let [x,y,z]=band(u,edge);return [x,y-.012*v,z-.081*v]},edge?'#fff0e8':'#da9da8'),'silk');
- for(let v of [0,1])sweep(crown,Array.from({length:101},(_,i)=>[...band(i/100,v),.003]),v?'#c06880':'#953c50','silk',false,6,1);
+ node(headband,grid(100,6,band,'#fff4f6'),'silk');
+ for(let edge of [0,1])node(headband,grid(100,1,(u,v)=>{let [x,y,z]=band(u,edge);return [x,y-.012*v,z-.081*v]},edge?'#fff0e8':'#da9da8'),'silk');
+ for(let v of [0,1])sweep(headband,Array.from({length:101},(_,i)=>[...band(i/100,v),.003]),v?'#c06880':'#953c50','silk',false,6,1);
  for(let s of [-1,1]){
-   const horn=group(crown,'Cherry horn',s*.273,.769,.423);
+   const horn=group(headband,'Cherry horn',s*.273,.769,.423);
    sweep(horn,[[0,-.012,.051,.002,.008],[s*.003,.025,.052,.026,.035],[s*.003,.084,.048,.051,.045],[s*.013,.14,.029,.047,.038],[s*.019,.224,-.009,.024,.026],[s*.016,.271,-.021,.007,.007],[s*.015,.283,-.024,.001,.001]],'#cd343f','silk',true,16,3,0,.62);
    sweep(horn,[[s*.017,.07,.093,.002],[s*.035,.166,.052,.006],[s*.019,.258,-.001,.001]],'#ff8680','unlit',false,6,3)
  }
- pack(crown);pack(tail);
+ pack(crown);pack(headband);pack(tail);
 
  // 发根共用头部坐标。按弧长对每段积分，避免发梢后扬时整段头发被拉长。
  const rows=24,bendTable=new Float32Array(lockCount*rows*7);
@@ -1769,7 +2208,7 @@ function makeHair(head){
      p.needsUpdate=true;n.needsUpdate=true
    }
  }
- return {flow,tail}
+ return {flow,tail,headband}
 }
 function uniform(p,ride){
  const dress=group(p,'Saddle hem');
@@ -1817,9 +2256,10 @@ function footwear(p,s){
  return shoe
 }
 function makeRider(ride=true,look='original'){
- const pilot=look==='white'?2:look==='suit',school=look==='school',glove=pilot===2?'#ebefea':pilot?port02:skin,cloth=pilot?'silk':'skin';
+ const pilot=look==='white'?2:look==='suit',school=look==='school',coat=look==='dressCoat';
+ const glove=coat?'#fffaff':pilot===2?'#ebefea':pilot?port02:skin,cloth=pilot||coat?'silk':'skin';
  const root=group(null,ride?'Z02_Ride':'Z02_Standing'),hips=group(root,'Pelvis',0,ride?.988:.874,ride?-.27:0),
- chest=group(hips,'Spine'),legs=group(root,'Tights'),{head,flow,express,tex}=buildHead(chest);
+ chest=group(hips,'Spine'),legs=group(root,'Tights'),{head,flow,express,tex,headband}=buildHead(chest);
  head.position.set(0,.57,.018);
  const hem=pilot||school?outfit(chest,ride,pilot):uniform(chest,ride);
  const hands=[],arms=[],bends=[],limbs=[];
@@ -1827,7 +2267,8 @@ function makeRider(ride=true,look='original'){
    const start=group(chest,s>0?'Shoulder.L':'Shoulder.R',s*.212,.41,.018);
    // Bind sleeve along +Y. Local endpoint constrained to handlebar.
    const sleeve=group(start,'Sleeve');
-   if(pilot||school)dressSleeve(sleeve,s,pilot);else{
+   if(coat)greatcoatSleeve(sleeve,s);
+   else if(pilot||school)dressSleeve(sleeve,s,pilot);else{
    shell(sleeve,[[0,.03],[.013,.079],[.248,.084],[.52,.075],[.85,.085],[1,.082]],red,'silk',true,18,2);
    shell(sleeve,[[.85,.076],[.857,.095],[.996,.095],[1,.086]],ink,'silk',true,20,1);
    for(let angle of [-1.05,1.05,0]){
@@ -1866,6 +2307,7 @@ function makeRider(ride=true,look='original'){
    patch(flyCoat,[[.171,-.33,.191],[.219,-.33,.167],[.155,.087,.169],[.138,.087,.179]],ivory);
    pack(flyCoat)
  }
+ const updateOutfit=outfitMotion.get(look)?.({ride,root,chest,hips,hem,flyCoat,arms,limbs});
  let prev='',nextPhase=0;
  const mat=new T.Matrix4(),end=V(),up=V(0,1,0);
  function animate(t,opt={}){
@@ -1879,6 +2321,7 @@ function makeRider(ride=true,look='original'){
    if(key!==prev){express(mood,blink,-lean);prev=key}
    flow(t,drive,lean,hang,air);
    if(ride){hem.visible=hang<.85;hem.scale.z=1-.4*hang;hem.scale.x=1-.29*hang;flyCoat.visible=hang>.005;flyCoat.scale.y=max(.01,hang);flyCoat.scale.z=.884+.116*hang}
+   updateOutfit?.(t,{drive,lean,boost,air,grasp,hang,pose});
    for(let {s,thigh,lower,shoe}of limbs){
      if(!ride)continue;
      const swing=hang*(.21+.091*sin(t*4+s)+s*.135+.08*lean);
@@ -1914,7 +2357,8 @@ function makeRider(ride=true,look='original'){
      }
    }
  }
- animate(0,{pose:true});return {root,chest,head,hands,limbs,arms,hips,animate,tex}
+ const accessories=makeAccessoryRig(head,chest,look,ride,headband);
+ animate(0,{pose:true});return {root,chest,head,hands,limbs,arms,hips,animate,tex,accessories}
 }
 
 
@@ -6121,6 +6565,9 @@ function makeAudio(){
 // 试装台与赛道共用建模函数。试装只修改预览，点击确认后才扣款和装备。
 const stamp02='<span class="gold02" aria-hidden="true">★</span>';
 const garageIcons={
+ whiteCap:'<path d="M4 15Q-1 2 14 5L26 8q6 2 2 7l-2 6H6zM5 15h22M6 21q10 12 20 0M13 15l3-3 3 3-3 3z"/>',
+ dressCoat:'<path d="M10 4l6 6 6-6 5 4 3 12-5 1-3-7 3 14h-7l-2-12-2 12H7l3-14-3 7-5-1L5 8zM9 6l3 3-2 1 6 6 6-6-2-1 3-3"/>',
+ shades:'<path d="M2 10q7-2 12 0l-1 8c-1 5-10 5-10-1zM30 10q-7-2-12 0l1 8c1 5 10 5 10-1zM14 12q2-2 4 0M6 14l2-2m14 2 2-2"/>',
  original:'<path d="M11 4l5 6 5-6 7 4-2 7-4-2 2 15H8l2-15-4 2-2-7z"/><path d="M16 10v18m-4-11h.1m8 0h.1m-8 5h.1m8 0h.1"/>',
  white:'<path d="M4 6l6-2 6 4 6-4 6 2-3 10-1 9-8 3-8-3-1-9zM8 9l8 5 8-5M10 16l6 4 6-4"/>',
  school:'<path d="M10 4h12l-2 6h-8zM13 10l-3 13 6 5 6-5-3-13M11 18l8-4m-7 9 8-4"/>',
@@ -6132,7 +6579,7 @@ const garageIcons={
  sound:'<rect x="6" y="3" width="20" height="26" rx="3"/><circle cx="16" cy="19.5" r="6"/><circle cx="16" cy="8" r="1.5"/>',
  color:'<path d="M16 3C11 10 6 14 6 19a10 10 0 0 0 20 0c0-5-5-9-10-16ZM11 18c0 4 1 5 5 6"/>'
 };
-const shopMark=k=>`<svg class="partGlyph" viewBox="0 0 32 32" aria-hidden="true">${garageIcons[k]}</svg>`;
+const shopMark=k=>`<svg class="partGlyph" viewBox="0 0 32 32" aria-hidden="true">${garageIcons[k]||garageIcons.shades}</svg>`;
 function createGarage(view,sim,sound){
  const P=rideProfile,shop=document.createElement('div');
  shop.id='garage';shop.className='hidden';shop.innerHTML=`
@@ -6145,10 +6592,11 @@ function createGarage(view,sim,sound){
      <span class="previewTag" id="tryTag"></span>
      <div class="plinth"></div>
      <canvas id="shopRender" aria-label="拖动旋转三维模型"></canvas>
+     <button type="button" id="tryAccessory" hidden>试戴</button>
      <div class="angles">${['正面','侧面','背面','斜前'].map((v,i)=>`<button data-angle="${i}">${v}</button>`).join('')}</div>
     </div>
     <div class="purchases">
-      <div class="category"><button id="looks">${shopMark('original')}服装</button><button id="bikes">${icon('gear')}摩托改装</button></div>
+      <div class="category"><button id="looks">${shopMark('original')}服装</button><button id="accessories">${shopMark('shades')}饰品</button><button id="bikes">${icon('gear')}摩托改装</button></div>
       <div id="goods"></div>
       <div class="bill">
        <div id="itemNote"></div><div id="variants"></div>
@@ -6159,13 +6607,15 @@ function createGarage(view,sim,sound){
  </section>`;
  document.body.appendChild(shop);imgs(shop);
  const list=get('goods'),canvas=get('shopRender'),buy=get('getPart'),msg=get('billMsg');
- let opened=false,key='original',tab=0,expected,model,angle=0,moved=false,x0=0,yaw=0,aim=0,drag=null,renderNeeded=true;
+ const trial=get('tryAccessory');
+ let trying=false,opened=false,key='original',tab='look',expected,model,angle=0,moved=false,x0=0,yaw=0,aim=0,drag=null,renderNeeded=true;
  const portraits=new Map(),sc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.05,30);
  let renderer,motor;
  const note={
    original:'经典红色双排扣制服，配橙色领带与白色短靴。',
    white:'与红色驾驶服同款。白色肩甲和高领，配绯红色线条。',
    suit:'首次在挑战模式获得金币即赠送。换上深红驾驶服，和鹤望兰一起出发。',
+   dressCoat:'象牙白大衣搭配经典红制服。军帽可在饰品里单独试戴。',
    school:'浅灰西装配斜纹领带、蓝灰格裙与棕色乐福鞋。仅改变外观。',
    neon:'冷光轮圈和车底青色灯带，冲刺时留下蓝色光轨。可随时关闭。',
    sound:'点频道试听。装车后巡航随车播放，追击和飞行自动切换。',
@@ -6174,21 +6624,26 @@ function createGarage(view,sim,sound){
  const write=(el,v)=>{if(el.textContent!==String(v))el.textContent=v};
  function details(i){
     const now=i.lv,n=min(now+1,3);
+    if(i.accessory)return i.preview.note;
     if(note[i.key])return note[i.key];
     if(i.key==='engine')return `引擎响应更快。起步段的加速极速 ${120+now*4}${n===now?'':' → '+(120+n*4)} km/h。`;
     if(i.key==='tank')return `擦肩攒满氮气，再长按加速自动喷射。持续 ${(2+now*.4).toFixed(1)}${n===now?'':' → '+(2+n*.4).toFixed(1)} 秒。`;
     return `转向速度提升 ${Math.round(.56*n/Tune.turn*100)}%，撞击后重新提速需 ${((55-6*n)/120).toFixed(2)} 秒。`+(now===3?'':'（下一级）')
  }
+ const keysFor=group=>Object.keys(P.catalog).filter(k=>{
+    const kind=P.catalog[k].kind;
+    return group==='bike'?kind==='part'||kind==='style':kind===group
+ });
  function rows(){
     const y=list.scrollTop;
-    list.innerHTML=Object.keys(P.catalog).filter(k=>(P.catalog[k].kind==='look')===!tab).map(k=>{
+    list.innerHTML=keysFor(tab).map(k=>{
       const i=P.getItem(k),price=i.price;
-      const owned=i.wear?'已拥有':i.switchable?'已关闭':'已满级';
-      const flag=i.locked?'首金赠送':price!==undefined?stamp02+price:i.active?(i.wear?'穿着中':i.switchable?'开启中':'满级'):owned;
-      const sub=i.kind==='part'?`<span class="levels" aria-label="${i.lv} 级">${[0,1,2].map(j=>`<b class="${j<i.lv?'lv':''}"></b>`).join('')}</span>`:`<small>${({original:'经典款',white:'白色系列',school:'校园系列',suit:'首金成就',neon:'灯光',sound:'音乐',color:'车漆'})[k]}</small>`;
+      const owned=i.wear||i.accessory?'已拥有':i.switchable?'已关闭':'已满级';
+      const flag=i.locked?(i.accessory?'未解锁':'首金赠送'):price!==undefined?stamp02+price:i.active?(i.accessory?(P.compatible(k,P.state.look)?'佩戴中':'已隐藏'):i.wear?'穿着中':i.switchable?'开启中':'满级'):owned;
+      const sub=i.trialPrice&&price!==undefined?`<small>${i.accessory?i.preview.label:'原作系列'} · 试价</small>`:i.accessory?`<small>${i.preview.label} · ${i.lv?'已拥有':'未拥有'}</small>`:i.kind==='part'?`<span class="levels" aria-label="${i.lv} 级">${[0,1,2].map(j=>`<b class="${j<i.lv?'lv':''}"></b>`).join('')}</span>`:`<small>${({original:'经典款',white:'白色系列',school:'校园系列',dressCoat:'原作系列',suit:'首金成就',neon:'灯光',sound:'音乐',color:'车漆'})[k]}</small>`;
       return `<button class="product ${key===k?'select':''}" data-goods="${k}" aria-pressed="${key===k}"><span class="pict">${shopMark(k)}</span><span class="prodName">${i.name}${sub}</span><span class="cost ${i.active?'have':''}">${flag}</span></button>`
     }).join('');
-    if(!tab){
+    if(tab==='look'){
       const bank=P.state;
       list.insertAdjacentHTML('beforeend',`<div class="coinCard">
         <div>${stamp02}<b>挑战模式</b><span>累计获得 <strong>${bank.total}</strong> 枚</span></div>
@@ -6196,7 +6651,9 @@ function createGarage(view,sim,sound){
         <div><span>竞速与路边委托</span><b>奖励 3–5 枚</b></div>
       </div>`)
     }
-    list.scrollTop=y
+    list.scrollTop=y;
+    const row=list.querySelector('.select');
+    if(row&&tab==='look'&&row.getBoundingClientRect().bottom>list.getBoundingClientRect().bottom)row.scrollIntoView({block:'nearest'})
  }
  const variants={color:{mint:['薄荷','#50cdbf'],indigo:['暮紫','#9486ff'],mango:['芒果','#ffc531'],sakura:['樱粉','#ff99bd'],night:['深海','#384861']},sound:{dj:['鬼火 DJ'],peach:['晴空电台'],night:['夜行电台']}};
  const variantsBox=get('variants');let variant;
@@ -6209,9 +6666,14 @@ function createGarage(view,sim,sound){
  };
  function lookAt(i,reset){
     if(model)model.root.removeFromParent();
-    if(i.wear){
-      if(!portraits.has(key))portraits.set(key,makeRider(false,key));
-      model=portraits.get(key);model.animate(0,{pose:true})
+    if(i.wear||i.accessory){
+      const look=i.wear?key:P.state.look;
+      if(!portraits.has(look))portraits.set(look,makeRider(false,look));
+      model=portraits.get(look);
+      const selection=P.loadout().accessories;
+      if(i.accessory&&trying)selection[i.slot]=i.active?null:key;
+      model.accessories.apply(selection);
+      model.animate(0,{pose:true})
     }else{
       if(!motor)motor=makeScooter();
       model=motor;
@@ -6219,11 +6681,12 @@ function createGarage(view,sim,sound){
       if(key==="color")cfg.paint=variant;model.custom.apply(cfg);model.animate(0)
     }
     sc.add(model.root);
-    if(reset){angle=i.wear?0:['color','chassis'].includes(key)?3:4;aim=yaw=[0,-PI/2,-PI,-.78,-2.36][angle]}
+    if(reset){angle=(i.wear||i.accessory)?0:['color','chassis'].includes(key)?3:4;aim=yaw=[0,-PI/2,-PI,-.78,-2.36][angle]}
     for(const btn of shop.querySelectorAll('[data-angle]'))btn.classList.toggle('chosen',+btn.dataset.angle===angle);
     renderNeeded=true
  }
  function select(k,reset=true,status=''){
+   if(key!==k||reset)trying=tab==='accessory'&&!P.getItem(k).active;
    if(key!==k||reset)variant=k==='color'?P.state.paint:k==='sound'?P.state.station:null;
    if(k==='sound'||key==='sound')sound.score?.preview(k==='sound'?variant:null);
    key=k;
@@ -6232,8 +6695,25 @@ function createGarage(view,sim,sound){
    const active=i.wear&&i.active||i.kind==='part'&&i.active;
    expected=i.price;
    write(get('shopMoney'),P.state.wallet);
+   shop.classList.toggle('longBalance',String(P.state.wallet).length>7);
    rows();lookAt(i,reset);
    write(get('itemNote'),key==='sound'&&variant==='dj'?'鬼火 DJ 在加速时播放。点另外两个频道试听巡航配乐。':details(i));write(get('tryTag'),(i.active||i.kind==='part'&&i.lv?'当前':'预览')+'  /  '+i.name);
+   trial.hidden=!i.accessory;
+   if(i.accessory){
+     const compatible=P.compatible(key,P.state.look);
+     const title=!compatible&&(i.active||trying)?'暂时隐藏':trying?(i.active?'试摘':'试戴'):i.active?'佩戴中':'当前造型';
+     write(get('tryTag'),title+(trying||i.active?' / '+i.name:''));
+     write(trial,trying?'返回原搭配':i.active?'试摘':'试戴');
+     trial.setAttribute('aria-pressed',String(trying));
+     buy.disabled=i.locked||short>0||P.blocked||P.dirty;
+     const action=i.locked?'待解锁':i.active?'摘下':need?'购买并佩戴':'佩戴';
+     buy.innerHTML=action+(need?`<span>${stamp02}${need}</span>`:'');
+     const hint=short?'还差 '+short+' 枚金币':!compatible?'此服装下暂时隐藏':trying?'仅预览，未保存':i.active?'已拥有 · 佩戴中':i.lv?'已拥有':'尚未拥有';
+     write(msg,P.issue||(!compatible?hint:status||hint));
+     msg.classList.toggle('success',!!status&&!P.issue);
+     msg.classList.toggle('problem',!!P.issue);
+     return
+   }
    buy.disabled=active||i.locked||short>0;
    const label=i.locked?'待解锁':active?(i.wear?'已穿戴':'已满级'):i.price!==undefined?(i.kind==='part'?'升级':i.wear?'兑换并穿戴':'购买并安装'):i.wear?'换上':i.active?'关闭':'开启';
    buy.innerHTML=label+(need?`<span>${stamp02}${need}</span>`:'');
@@ -6243,9 +6723,13 @@ function createGarage(view,sim,sound){
  }
  function category(v){
    tab=v;list.scrollTop=0;
-   get('looks').classList.toggle('chosen',!tab);get('bikes').classList.toggle('chosen',!!tab);
-   shop.dataset.type=v?'bike':'look';
-   select(v?'engine':P.state.look)
+   for(const [id,name] of [['looks','look'],['accessories','accessory'],['bikes','bike']]){
+     const btn=get(id);
+     btn.classList.toggle('chosen',v===name);btn.setAttribute('aria-pressed',String(v===name))
+   }
+   shop.dataset.type=v;
+   const items=keysFor(v);
+   select(v==='bike'?'engine':v==='look'?P.state.look:items.find(k=>P.getItem(k).active)||items[0])
  }
  function open(){
    if(opened||sim.s.mode!=='menu')return;
@@ -6255,27 +6739,33 @@ function createGarage(view,sim,sound){
      renderer.setClearColor(0,0);
      canvas.addEventListener('webglcontextrestored',()=>renderNeeded=true)
    }
-   category(0);get('pitBack').focus({preventScroll:true})
+   category('look');get('pitBack').focus({preventScroll:true})
  }
  function close(){
    if(!opened)return;
    if(P.dirty)P.flush();
    if(key==='sound')sound.score?.preview(null);
-   opened=false;drag=null;shop.classList.add('hidden');get('landing').inert=false;
+   if(tab!=='bike')model.accessories.apply(P.loadout().accessories);
+   trying=false;opened=false;drag=null;shop.classList.add('hidden');get('landing').inert=false;
    view.equip(P.loadout());sim.s.kit=P.loadout();
    get('store').focus({preventScroll:true});
    window.dispatchEvent(new Event('sky-resume'))
  }
  get('pitBack').onclick=close;
  shop.onclick=e=>{if(e.target===shop)close()};
- get('looks').onclick=()=>category(0);get('bikes').onclick=()=>category(1);
+ get('looks').onclick=()=>category('look');get('bikes').onclick=()=>category('bike');
+ get('accessories').onclick=()=>category('accessory');
+ trial.onclick=()=>{if(opened&&tab==='accessory'){trying=!trying;select(key,false)}};
  list.onclick=e=>{const i=e.target.closest('[data-goods]');if(i)select(i.dataset.goods)};
  buy.onclick=()=>{
     if(!opened||buy.disabled)return;
     const i=P.getItem(key);
-    if(P.use(key,expected,variants[key]&&i.price!==undefined?variant:undefined)){
+    const action=i.accessory?(i.active?'remove':'wear'):variants[key]&&i.price!==undefined?variant:undefined;
+    if(P.use(key,expected,action)){
       sound.play('bought');
-      select(key,false,i.wear?'已换上':i.switchable?(i.active?'已关闭':'已开启'):'已升至 '+(i.lv+1)+' 级');
+      trying=false;
+      if(i.accessory||i.wear){sim.s.kit=P.loadout();view.equip(sim.s.kit)}
+      select(key,false,i.accessory?(i.active?'已摘下':i.lv?'已佩戴':'已购买并佩戴'):i.wear?'已换上':i.switchable?(i.active?'已关闭':'已开启'):'已升至 '+(i.lv+1)+' 级');
       // 防止连续弹起的触点造成连升两级。
       if(!buy.disabled){
          buy.disabled=true;const anchor=key;
@@ -6306,11 +6796,12 @@ function createGarage(view,sim,sound){
    yaw=mix(yaw,aim,.283);renderNeeded=abs(aim-yaw)>.003;
    if(!renderNeeded)yaw=aim;
    model.root.rotation.y=yaw;
-   const H=tab?max(2.15,2.89*h/w):max(2.818,1.89*h/w),W=H*w/h;
+   const bike=tab==='bike';
+   const H=bike?max(2.15,2.89*h/w):max(2.818,1.89*h/w),W=H*w/h;
    Object.assign(cam,{left:-W/2,right:W/2,top:H/2,bottom:-H/2});
    cam.updateProjectionMatrix();
-   const y=tab?.873:1.222;
-   cam.position.set(0,y+(tab?2.24:.54),10);cam.lookAt(0,y,0);
+   const y=bike?.873:1.222;
+   cam.position.set(0,y+(bike?2.24:.54),10);cam.lookAt(0,y,0);
    const old=light.value.clone(),prev=sunMode.value;
    light.value.set(-.47,.81,.92).normalize();sunMode.value=0;
    try{renderer.render(sc,cam)}finally{sunMode.value=prev;light.value.copy(old)}
@@ -6512,14 +7003,17 @@ function rideInstruments(sim){
 function createTouchLayout(view,sim,steer){
  const names={left:'左转',right:'右转',jump:'跳跃',boost:'加速',brake:'刹车',summon:'召唤'},ids=Object.keys(names);
  const db='ch02ride_layout_1',play=get('play'),touch=get('touch'),summon=get('summon');
- let saved=read(),draft={},active=false,preview=false,selected='boost',drag=null,mode='',dirty=false,dirtySize=false;
+ // 与设置、车库共用备份及写入校验。只在玩家真正保存布局时落盘。
+ const layoutRecord=rideRecord({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},db,
+   o=>o.version===1);
+ let layoutSource=null,saved=read(),draft={},active=false,preview=false,selected='boost',drag=null,mode='',dirty=false,dirtySize=false;
  let frame=null,pads={},base={},rect,overlay,probe,halo,flashTimer,resizePending=0;
  function isObject(o){return o&&typeof o==='object'&&!Array.isArray(o)}
  function read(){
    try{
-     const data=JSON.parse(localStorage.getItem(db));
-     if(isObject(data)&&data.version===1)return data
-   }catch{}
+     layoutSource=layoutRecord.load();
+     if(layoutSource.text!==null)return layoutSource.value
+   }catch{layoutSource=null}
    return {version:1}
  }
  function valid(row){
@@ -6649,8 +7143,8 @@ function createTouchLayout(view,sim,steer){
    for(const p of list){pads[p.id]=p;paint(p)}
  }
  function writeDraft(){
-   const row={};
-   for(const id of ids)row[id]=encode(pads[id]);
+   const row={...draft[mode]};
+   for(const id of ids)row[id]={...row[id],...encode(pads[id])};
    draft[mode]=row
  }
  function flash(text){
@@ -6721,10 +7215,11 @@ function createTouchLayout(view,sim,steer){
  function saveLayout(){
    release();
    try{
-     const raw=JSON.stringify(draft);
-     localStorage.setItem(db,raw);
-     if(localStorage.getItem(db)!==raw)throw Error('layout write');
-     saved=read()
+     if(!layoutSource||['portrait','landscape'].some(k=>saved[k]!==undefined&&!valid(saved[k]))){
+       flash('原布局无法读取，已保留原档');return
+     }
+     layoutSource=layoutRecord.write(layoutSource,draft);
+     saved=layoutSource.value
    }catch{flash('未能保存布局，请确认本机存储可用');return}
    if(steer.isTouch()){
      saveData.touchMode='buttons';
@@ -7520,6 +8015,7 @@ function gameView(renderer){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.056,450),world=makeWorld(scene);
  const runner=group(scene,'Driver'),tilt=group(runner,'Bank'),chassis=group(tilt,'Pitch');
  const kit=rideProfile.loadout(),moto=makeScooter(kit),girl=makeRider(true,kit.look);
+ girl.accessories.apply(kit.accessories);
  let wear=kit.look;
  const looks=new Map([[wear,{...girl}]]);
  chassis.add(moto.root);moto.spring.add(girl.root);
@@ -7612,6 +8108,8 @@ function gameView(renderer){
      girl.root.traverse(o=>{if(o.isMesh&&o.name!=='ink')o.layers.enable(1)});
      scene.add(girl.root)
    }
+   // 同一服装下也要刷新挂点，不重建头脸和动作。
+   girl.accessories.apply(config.accessories)
  }
  const view={scene,camera,renderer,runner,equip,get look(){return wear},shadowNode:dark,moto,girl,skyRide,airTrail,world,resize,adjust,frame,draw(){
   sunlight(...sunArgs);renderer.render(scene,camera);view.hunter?.mirror(width,height)
@@ -8466,4 +8964,5 @@ if(location.hash==='#qa')setup();else requestAnimationFrame(()=>requestAnimation
 
 
 
-</script><script src="cheat.js" defer></script></body></html>
+</script><script src="cheat.js" defer></script>
+</body></html>
